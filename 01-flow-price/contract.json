@@ -1,0 +1,97 @@
+{
+  "tool": {
+    "name": "hana_flow_price",
+    "description": "수급·주가 교차 검색. 최근 N거래일 동안 외국인계와 기관계가 각각 순매수했는데도 수정 종가가 기간 직전보다 낮아진 종목을 찾습니다. 외국인계에 기타 외국인을 다시 더하지 않습니다. 날짜가 빠지거나 숫자에 부호가 두 번 붙으면 해당 종목은 판정을 보류합니다. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "default": [
+            "005930",
+            "000660",
+            "035420"
+          ],
+          "description": "조회할 종목코드입니다. 같은 종목은 한 번만 처리합니다."
+        },
+        "days": {
+          "type": "integer",
+          "default": 5,
+          "description": "누적 거래일 수",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "as_of": {
+          "type": "string",
+          "default": "AUTO",
+          "description": "기준일(YYYYMMDD)입니다. AUTO를 선택하면 서버 조회에는 한국 시간으로 어제, 재생에는 자료의 마지막 날짜를 씁니다."
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "exchange": {
+          "type": "string",
+          "enum": [
+            "KRX",
+            "SOR",
+            "NXT"
+          ],
+          "default": "KRX",
+          "description": "거래소를 선택합니다. 다른 거래소 자료로 빈 결과를 채우지 않습니다."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {
+    "flows": "/v1/domestic/stocks/investor-flows",
+    "daily": "/v1/domestic/stocks/candles/daily"
+  },
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

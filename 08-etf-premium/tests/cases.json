@@ -1,0 +1,92 @@
+[
+  {
+    "args": {},
+    "check": {
+      "rows.0.intervals.0.peak": 0.78,
+      "rows.0.intervals.0.observations": 2,
+      "rows.0.intervals.2.start": "090500"
+    }
+  },
+  {
+    "args": {
+      "max_gap": 120
+    },
+    "check": {
+      "rows.0.intervals.1.observations": 2
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "069500": [
+          {
+            "time": "090200",
+            "premium_discount_rate": "-0.80",
+            "nav": "10000",
+            "current_price": "9920"
+          }
+        ]
+      }
+    },
+    "check": {
+      "rows.0.intervals": []
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "069500": [
+          {
+            "time": "090100",
+            "premium_discount_rate": "0.78",
+            "nav": "10000",
+            "current_price": "10078"
+          },
+          {
+            "time": "090100",
+            "premium_discount_rate": "0.78",
+            "nav": "10000",
+            "current_price": "10078"
+          }
+        ]
+      }
+    },
+    "error": "invalid_time"
+  },
+  {
+    "args": {
+      "data": {
+        "069500": [
+          {
+            "time": "999999"
+          },
+          {
+            "time": "888888"
+          },
+          {
+            "time": "090000",
+            "premium_discount_rate": "0.50",
+            "nav": "10000",
+            "current_price": "10050"
+          }
+        ]
+      }
+    },
+    "check": {
+      "rows.0.ignored_times": 2,
+      "rows.0.count": 1
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "069500": [
+          {
+            "time": "247000"
+          }
+        ]
+      }
+    },
+    "error": "invalid_time"
+  }
+]

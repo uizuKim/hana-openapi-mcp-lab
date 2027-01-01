@@ -1,0 +1,826 @@
+[
+  {
+    "args": {},
+    "check": {
+      "reports.0.status": "volume_reconciled",
+      "reports.0.candidate_volume": 15,
+      "reports.0.matched_trades": 2,
+      "reports.0.resubscribe_delay_seconds": 3,
+      "reports.0.first_frame_delay_seconds": 2,
+      "reports.1.status": "no_intervening_volume",
+      "reports.1.matched_trades": 0,
+      "unverified": 0
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": "101006",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            }
+          },
+          {
+            "disconnected_at": "101006",
+            "resubscribed_at": "101007",
+            "received_at": "101008",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101008",
+              "accumulated_volume": "118",
+              "volume": "1"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "reports.0.reason": "missing_or_conflicting_boundary",
+      "unverified": 1
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          },
+          {
+            "time": "101000",
+            "trade_exchange": "KRX",
+            "volume": "3",
+            "accumulated_volume": "100"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": "101006",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            }
+          },
+          {
+            "disconnected_at": "101006",
+            "resubscribed_at": "101007",
+            "received_at": "101008",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101008",
+              "accumulated_volume": "118",
+              "volume": "1"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "reports.0.reason": "incomplete_history"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          },
+          {
+            "time": "101000",
+            "trade_exchange": "KRX",
+            "volume": "3",
+            "accumulated_volume": "100"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": "101006",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            }
+          },
+          {
+            "disconnected_at": "101006",
+            "resubscribed_at": "101007",
+            "received_at": "101008",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101008",
+              "accumulated_volume": "118",
+              "volume": "1"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "duplicates": 1,
+      "conflicts": 0,
+      "unverified": 0
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          },
+          {
+            "time": "101000",
+            "trade_exchange": "KRX",
+            "volume": "3",
+            "accumulated_volume": "100"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "9",
+            "accumulated_volume": "115"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": "101006",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            }
+          },
+          {
+            "disconnected_at": "101006",
+            "resubscribed_at": "101007",
+            "received_at": "101008",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101008",
+              "accumulated_volume": "118",
+              "volume": "1"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "conflicts": 1,
+      "reports.0.reason": "inconsistent_history"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          },
+          {
+            "time": "101000",
+            "trade_exchange": "KRX",
+            "volume": "3",
+            "accumulated_volume": "100"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": null,
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": null
+          }
+        ]
+      }
+    },
+    "check": {
+      "reports.0.reason": "awaiting_frame"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          },
+          {
+            "time": "101000",
+            "trade_exchange": "KRX",
+            "volume": "3",
+            "accumulated_volume": "100"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": "101006",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "80",
+              "volume": "2"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "reports.0.reason": "counter_reset_or_duplicate"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          },
+          {
+            "time": "101000",
+            "trade_exchange": "KRX",
+            "volume": "3",
+            "accumulated_volume": "100"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": "101006",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": {
+              "trade_date": "20261216",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "reports.0.reason": "date_mismatch"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          },
+          {
+            "time": "101000",
+            "trade_exchange": "KRX",
+            "volume": "3",
+            "accumulated_volume": "100"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": "101006",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101059",
+              "accumulated_volume": "117",
+              "volume": "2"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "reports.0.reason": "clock_mismatch"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          },
+          {
+            "time": "101000",
+            "trade_exchange": "KRX",
+            "volume": "3",
+            "accumulated_volume": "100"
+          }
+        ],
+        "gaps": []
+      }
+    },
+    "check": {
+      "needs_gap_log": true,
+      "reports": [],
+      "history_rows": 5
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          },
+          {
+            "time": "101000",
+            "trade_exchange": "KRX",
+            "volume": "3",
+            "accumulated_volume": "100"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": "101003",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            }
+          }
+        ]
+      }
+    },
+    "error": "invalid_time"
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "NXT",
+            "volume": "1",
+            "accumulated_volume": "118"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": "101006",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            }
+          },
+          {
+            "disconnected_at": "101006",
+            "resubscribed_at": "101007",
+            "received_at": "101008",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101008",
+              "accumulated_volume": "118",
+              "volume": "1"
+            }
+          }
+        ]
+      }
+    },
+    "error": "invalid_data"
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "123456",
+        "date": "20261215",
+        "exchange": "KRX",
+        "trades": [
+          {
+            "time": "101008",
+            "trade_exchange": "KRX",
+            "volume": "1",
+            "accumulated_volume": "118"
+          },
+          {
+            "time": "101005",
+            "trade_exchange": "KRX",
+            "volume": "2",
+            "accumulated_volume": "117"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "10",
+            "accumulated_volume": "115"
+          },
+          {
+            "time": "101002",
+            "trade_exchange": "KRX",
+            "volume": "5",
+            "accumulated_volume": "105"
+          },
+          {
+            "time": "101000",
+            "trade_exchange": "KRX",
+            "volume": "3",
+            "accumulated_volume": "100"
+          }
+        ],
+        "gaps": [
+          {
+            "disconnected_at": "101001",
+            "resubscribed_at": "101004",
+            "received_at": "101006",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101000",
+              "accumulated_volume": "100",
+              "volume": "3"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            }
+          },
+          {
+            "disconnected_at": "101006",
+            "resubscribed_at": "101007",
+            "received_at": "101008",
+            "before": {
+              "trade_date": "20261215",
+              "trade_time": "101005",
+              "accumulated_volume": "117",
+              "volume": "2"
+            },
+            "after": {
+              "trade_date": "20261215",
+              "trade_time": "101008",
+              "accumulated_volume": "118",
+              "volume": "1"
+            }
+          }
+        ]
+      }
+    },
+    "error": "inconsistent_symbol"
+  }
+]

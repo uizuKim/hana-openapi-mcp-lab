@@ -1,0 +1,92 @@
+{
+  "tool": {
+    "name": "hana_quote_compare",
+    "description": "여러 종목의 시세 시각 비교. 같은 시장에서 가장 최근 시세를 기준으로, 시각 차이가 허용 범위를 넘는 종목을 표시합니다. 당일 체결이 없거나 조회에 실패한 종목은 비교에서 뺍니다. 시각 차이만으로 서버가 얼마나 지연됐는지는 알 수 없습니다. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "default": [
+            "005930",
+            "000660",
+            "035420",
+            "035720"
+          ],
+          "description": "조회할 종목코드입니다. 같은 종목은 한 번만 처리합니다."
+        },
+        "exchange": {
+          "type": "string",
+          "default": "KRX",
+          "description": "동일 거래소에서 비교",
+          "enum": [
+            "KRX",
+            "NXT",
+            "SOR"
+          ]
+        },
+        "tolerance": {
+          "type": "integer",
+          "default": 60,
+          "description": "가장 최근 체결 종목 기준 시각과 허용할 차이(초)",
+          "minimum": 0,
+          "maximum": 86400
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {
+    "quote": "/v1/domestic/stocks/quotes/full"
+  },
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

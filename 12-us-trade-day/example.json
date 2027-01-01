@@ -1,0 +1,18 @@
+{
+  "data": {
+    "bars": [
+      {
+        "kst_date": "20261222",
+        "kst_time": "235900",
+        "local_trade_date": "20261222",
+        "volume": "10"
+      },
+      {
+        "kst_date": "20261223",
+        "kst_time": "000000",
+        "local_trade_date": "20261222",
+        "volume": "11"
+      }
+    ]
+  }
+}

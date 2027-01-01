@@ -1,0 +1,151 @@
+{
+  "daily": [
+    {
+      "date": "20261224",
+      "close_price": "10500",
+      "high_price": "11000",
+      "low_price": "10200",
+      "accumulated_volume": "10000"
+    },
+    {
+      "date": "20261223",
+      "close_price": "10400",
+      "high_price": "11000",
+      "low_price": "10100",
+      "accumulated_volume": "10001"
+    },
+    {
+      "date": "20261222",
+      "close_price": "10300",
+      "high_price": "10400",
+      "low_price": "10000",
+      "accumulated_volume": "10002"
+    },
+    {
+      "date": "20261221",
+      "close_price": "10100",
+      "high_price": "10300",
+      "low_price": "9900",
+      "accumulated_volume": "10003"
+    },
+    {
+      "date": "20261218",
+      "close_price": "10100",
+      "high_price": "10200",
+      "low_price": "9800",
+      "accumulated_volume": "10004"
+    },
+    {
+      "date": "20261217",
+      "close_price": "10000",
+      "high_price": "10100",
+      "low_price": "9700",
+      "accumulated_volume": "120000"
+    },
+    {
+      "date": "20261216",
+      "close_price": "9900",
+      "high_price": "10000",
+      "low_price": "9600",
+      "accumulated_volume": "10006"
+    },
+    {
+      "date": "20261215",
+      "close_price": "9800",
+      "high_price": "9900",
+      "low_price": "9500",
+      "accumulated_volume": "10007"
+    },
+    {
+      "date": "20261214",
+      "close_price": "9700",
+      "high_price": "9800",
+      "low_price": "9400",
+      "accumulated_volume": "10008"
+    },
+    {
+      "date": "20261211",
+      "close_price": "9600",
+      "high_price": "9700",
+      "low_price": "9300",
+      "accumulated_volume": "10009"
+    },
+    {
+      "date": "20261210",
+      "close_price": "9500",
+      "high_price": "9600",
+      "low_price": "9200",
+      "accumulated_volume": "10010"
+    },
+    {
+      "date": "20261209",
+      "close_price": "9400",
+      "high_price": "9500",
+      "low_price": "9100",
+      "accumulated_volume": "10011"
+    },
+    {
+      "date": "20261208",
+      "close_price": "9300",
+      "high_price": "9400",
+      "low_price": "9000",
+      "accumulated_volume": "10012"
+    },
+    {
+      "date": "20261207",
+      "close_price": "9200",
+      "high_price": "9300",
+      "low_price": "8900",
+      "accumulated_volume": "10013"
+    },
+    {
+      "date": "20261204",
+      "close_price": "9100",
+      "high_price": "9200",
+      "low_price": "8800",
+      "accumulated_volume": "10014"
+    },
+    {
+      "date": "20261203",
+      "close_price": "9000",
+      "high_price": "9100",
+      "low_price": "8700",
+      "accumulated_volume": "10015"
+    },
+    {
+      "date": "20261202",
+      "close_price": "8900",
+      "high_price": "9000",
+      "low_price": "8600",
+      "accumulated_volume": "10016"
+    },
+    {
+      "date": "20261201",
+      "close_price": "8800",
+      "high_price": "8900",
+      "low_price": "8500",
+      "accumulated_volume": "10017"
+    },
+    {
+      "date": "20261130",
+      "close_price": "8700",
+      "high_price": "8800",
+      "low_price": "8400",
+      "accumulated_volume": "10018"
+    },
+    {
+      "date": "20261127",
+      "close_price": "8600",
+      "high_price": "8700",
+      "low_price": "8300",
+      "accumulated_volume": "10019"
+    },
+    {
+      "date": "20261126",
+      "close_price": "8500",
+      "high_price": "8600",
+      "low_price": "8200",
+      "accumulated_volume": "10020"
+    }
+  ]
+}

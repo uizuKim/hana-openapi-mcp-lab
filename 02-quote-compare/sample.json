@@ -1,0 +1,38 @@
+{
+  "005930": {
+    "quote": {
+      "symbol": "005930",
+      "date": "20261224",
+      "time": "144500",
+      "is_intraday_traded": "Y",
+      "current_price": "10000",
+      "change_rate": "1.2",
+      "accumulated_trade_amount": "9500000"
+    }
+  },
+  "000660": {
+    "quote": {
+      "symbol": "000660",
+      "date": "20261224",
+      "time": "144300",
+      "is_intraday_traded": "Y",
+      "current_price": "10000",
+      "change_rate": "-0.5",
+      "accumulated_trade_amount": "9500000"
+    }
+  },
+  "035420": {
+    "quote": {
+      "symbol": "035420",
+      "date": "20261224",
+      "time": "144500",
+      "is_intraday_traded": "N",
+      "current_price": "10000",
+      "change_rate": "0",
+      "accumulated_trade_amount": "9500000"
+    }
+  },
+  "035720": {
+    "error": "timeout"
+  }
+}

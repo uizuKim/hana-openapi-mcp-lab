@@ -1,0 +1,157 @@
+[
+  {
+    "args": {},
+    "check": {
+      "stop": "cycle",
+      "cycles": [
+        3
+      ],
+      "duplicates": [
+        "20261222"
+      ],
+      "conflicts": [
+        "20261218"
+      ],
+      "unique_dates": 6,
+      "changes.0.fields.close_price": {
+        "first": "10100",
+        "later": "9500"
+      },
+      "changes.0.first_page": 2,
+      "changes.0.later_page": 3
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "pages": [
+          {
+            "cursor": "",
+            "next_cursor": "a",
+            "candles": [
+              {
+                "date": "20261224",
+                "close_price": "10500",
+                "high_price": "11000",
+                "low_price": "10200",
+                "accumulated_volume": "10000"
+              },
+              {
+                "date": "20261223",
+                "close_price": "10400",
+                "high_price": "11000",
+                "low_price": "10100",
+                "accumulated_volume": "10001"
+              },
+              {
+                "date": "20261222",
+                "close_price": "10300",
+                "high_price": "10400",
+                "low_price": "10000",
+                "accumulated_volume": "10002"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "check": {
+      "stop": "more"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "pages": [
+          {
+            "cursor": "bad",
+            "next_cursor": null,
+            "candles": [
+              {
+                "date": "20261224",
+                "close_price": "10500",
+                "high_price": "11000",
+                "low_price": "10200",
+                "accumulated_volume": "10000"
+              },
+              {
+                "date": "20261223",
+                "close_price": "10400",
+                "high_price": "11000",
+                "low_price": "10100",
+                "accumulated_volume": "10001"
+              },
+              {
+                "date": "20261222",
+                "close_price": "10300",
+                "high_price": "10400",
+                "low_price": "10000",
+                "accumulated_volume": "10002"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "check": {
+      "broken_links": [
+        1
+      ],
+      "stop": "end"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "pages": [
+          {
+            "candles": [
+              {
+                "date": "20261223",
+                "close_price": "10400",
+                "high_price": "11000",
+                "low_price": "10100",
+                "accumulated_volume": "10001"
+              },
+              {
+                "date": "20261224",
+                "close_price": "10500",
+                "high_price": "11000",
+                "low_price": "10200",
+                "accumulated_volume": "10000"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "check": {
+      "out_of_order": [
+        "20261224"
+      ]
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "pages": []
+      }
+    },
+    "check": {
+      "stop": "empty"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "pages": [
+          {
+            "cursor": 0,
+            "candles": []
+          }
+        ]
+      }
+    },
+    "error": "invalid_data"
+  }
+]

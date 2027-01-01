@@ -1,0 +1,54 @@
+[
+  {
+    "args": {},
+    "check": {
+      "verdict": false,
+      "counterexamples.0.date": "20261221",
+      "counterexamples.0.kind": "flat"
+    }
+  },
+  {
+    "args": {
+      "days": 3
+    },
+    "check": {
+      "verdict": true,
+      "counterexamples": []
+    }
+  },
+  {
+    "args": {
+      "days": 21
+    },
+    "check": {
+      "verdict": "insufficient"
+    }
+  },
+  {
+    "args": {
+      "as_of": "20260230"
+    },
+    "error": "invalid_date"
+  },
+  {
+    "args": {
+      "data": {
+        "daily": [
+          {
+            "date": "20261224",
+            "close_price": "--12"
+          },
+          {
+            "date": "20261223",
+            "close_price": "10400",
+            "high_price": "11000",
+            "low_price": "10100",
+            "accumulated_volume": "10001"
+          }
+        ]
+      },
+      "days": 1
+    },
+    "error": "invalid_number"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "005930": {
+    "credit": [
+      {
+        "settlement_date": "20261224",
+        "margin_loan_balance_quantity": "1200"
+      },
+      {
+        "settlement_date": "20261222",
+        "margin_loan_balance_quantity": "1000"
+      },
+      {
+        "settlement_date": "20261223",
+        "margin_loan_balance_quantity": "1020"
+      }
+    ],
+    "lending": [
+      {
+        "date": "20261221",
+        "balance_quantity": "500"
+      },
+      {
+        "date": "20261222",
+        "balance_quantity": "400"
+      },
+      {
+        "date": "20261223",
+        "balance_quantity": "350"
+      }
+    ]
+  }
+}

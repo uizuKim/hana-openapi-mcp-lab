@@ -1,0 +1,140 @@
+[
+  {
+    "args": {},
+    "check": {
+      "matches.0.symbol": "005930",
+      "matches.0.foreign_shares": 1000,
+      "matches.0.institution_shares": 600,
+      "matches.0.return_pct": -5,
+      "excluded.0.symbol": "035420",
+      "other.0.symbol": "000660"
+    }
+  },
+  {
+    "args": {
+      "days": 1,
+      "symbols": [
+        "005930",
+        "005930"
+      ]
+    },
+    "check": {
+      "matches.0.foreign_shares": 300,
+      "matches.0.start": "20261224"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "daily": [
+            {
+              "date": "20261224",
+              "close_price": "9500"
+            },
+            {
+              "date": "20261223",
+              "close_price": "9600"
+            },
+            {
+              "date": "20261222",
+              "close_price": "9700"
+            },
+            {
+              "date": "20261221",
+              "close_price": "9800"
+            },
+            {
+              "date": "20261218",
+              "close_price": "9900"
+            },
+            {
+              "date": "20261217",
+              "close_price": "10000"
+            }
+          ],
+          "flows": [
+            {
+              "date": "20261224",
+              "foreign_net_buy_quantity": "--3980",
+              "institution_net_buy_quantity": "140"
+            },
+            {
+              "date": "20261223",
+              "foreign_net_buy_quantity": "300",
+              "institution_net_buy_quantity": "130"
+            },
+            {
+              "date": "20261222",
+              "foreign_net_buy_quantity": "-200",
+              "institution_net_buy_quantity": "120"
+            },
+            {
+              "date": "20261221",
+              "foreign_net_buy_quantity": "300",
+              "institution_net_buy_quantity": "110"
+            },
+            {
+              "date": "20261218",
+              "foreign_net_buy_quantity": "300",
+              "institution_net_buy_quantity": "100"
+            }
+          ]
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "invalid_number"
+    }
+  },
+  {
+    "args": {
+      "days": 60,
+      "symbols": [
+        "005930"
+      ]
+    },
+    "check": {
+      "excluded.0.reason": "short_history"
+    }
+  },
+  {
+    "args": {
+      "days": 0
+    },
+    "error": "out_of_range"
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "http_429"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "http_429"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "opaque reply"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "invalid_data"
+    }
+  }
+]

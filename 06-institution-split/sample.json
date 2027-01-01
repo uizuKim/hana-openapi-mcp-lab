@@ -1,0 +1,36 @@
+{
+  "005930": {
+    "flows": [
+      {
+        "date": "20261224",
+        "institution_net_buy_quantity": "100",
+        "pension_fund_net_buy_quantity": "-10",
+        "financial_investment_net_buy_quantity": "35"
+      },
+      {
+        "date": "20261223",
+        "institution_net_buy_quantity": "100",
+        "pension_fund_net_buy_quantity": "20",
+        "financial_investment_net_buy_quantity": "-25"
+      },
+      {
+        "date": "20261222",
+        "institution_net_buy_quantity": "-100",
+        "pension_fund_net_buy_quantity": "20",
+        "financial_investment_net_buy_quantity": "35"
+      },
+      {
+        "date": "20261221",
+        "institution_net_buy_quantity": "100",
+        "pension_fund_net_buy_quantity": "20",
+        "financial_investment_net_buy_quantity": "35"
+      },
+      {
+        "date": "20261218",
+        "institution_net_buy_quantity": "100",
+        "pension_fund_net_buy_quantity": "20",
+        "financial_investment_net_buy_quantity": "35"
+      }
+    ]
+  }
+}

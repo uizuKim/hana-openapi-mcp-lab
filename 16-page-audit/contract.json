@@ -1,0 +1,78 @@
+{
+  "tool": {
+    "name": "hana_page_audit",
+    "description": "연속조회 검사. 일봉을 여러 페이지로 받을 때 조회 키가 끊기거나 반복되는지 확인합니다. 날짜 순서와 중복, 같은 날짜의 값 차이도 검사합니다. 응답에 조회 키가 남아 있으면 미완료로 표시합니다. 빈 날짜만으로 거래일 누락을 단정하지 않습니다. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "default": "005930",
+          "description": "국내주식 종목코드 6자리"
+        },
+        "as_of": {
+          "type": "string",
+          "default": "AUTO",
+          "description": "기준일(YYYYMMDD)입니다. AUTO를 선택하면 서버 조회에는 한국 시간으로 어제, 재생에는 자료의 마지막 날짜를 씁니다."
+        },
+        "pages": {
+          "type": "integer",
+          "default": 3,
+          "description": "서버에 요청할 최대 페이지 수",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {
+    "daily": "/v1/domestic/stocks/candles/daily"
+  },
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

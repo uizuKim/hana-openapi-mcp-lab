@@ -1,0 +1,52 @@
+{
+  "module": "hana_institution_split",
+  "python_version": "3.11.2",
+  "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+  "os": "Linux x86_64",
+  "input_bytes": 840632,
+  "rounds": 5,
+  "calls": 10,
+  "warmup": 2,
+  "python": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 178.53901,
+      "p95_ms": 215.08214
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 85.70264,
+      "p95_ms": 123.85653
+    },
+    "mcp": {
+      "n": 50,
+      "p50_ms": 47.66754,
+      "p95_ms": 76.699
+    },
+    "rps": 19.6,
+    "peak_kib": 28956,
+    "cli_peak_kib": 26208,
+    "text_bytes": 158059
+  },
+  "rust": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 35.77082,
+      "p95_ms": 60.87554
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 2.19676,
+      "p95_ms": 4.46227
+    },
+    "mcp": {
+      "n": 50,
+      "p50_ms": 32.55963,
+      "p95_ms": 56.94642
+    },
+    "rps": 28.6,
+    "peak_kib": 14048,
+    "cli_peak_kib": 12604,
+    "text_bytes": 158059
+  }
+}

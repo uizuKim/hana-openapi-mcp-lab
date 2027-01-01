@@ -1,0 +1,84 @@
+[
+  {
+    "args": {},
+    "check": {
+      "rows.0.lag_seconds": 0,
+      "rows.1.stale": true,
+      "rows.1.lag_seconds": 120,
+      "excluded.0.reason": "no_trades",
+      "excluded.1.reason": "unavailable"
+    }
+  },
+  {
+    "args": {
+      "tolerance": 120
+    },
+    "check": {
+      "rows.1.stale": false
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "035420"
+      ]
+    },
+    "check": {
+      "rows": [],
+      "latest_kst": null
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "quote": {
+            "symbol": "005930",
+            "date": "20261224",
+            "time": "250000",
+            "is_intraday_traded": "Y",
+            "current_price": "10000",
+            "change_rate": "1.2",
+            "accumulated_trade_amount": "9500000"
+          }
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "invalid_time"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "http_429"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "http_429"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "opaque reply"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "unavailable"
+    }
+  }
+]

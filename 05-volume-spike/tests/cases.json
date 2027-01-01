@@ -1,0 +1,176 @@
+[
+  {
+    "args": {},
+    "check": {
+      "rows.0.ratio": 2.5,
+      "rows.0.spike": true,
+      "rows.0.previous_start": "090000",
+      "rows.0.previous_end": "090400",
+      "rows.0.recent_start": "090500"
+    }
+  },
+  {
+    "args": {
+      "multiple": 3
+    },
+    "check": {
+      "rows.0.spike": false
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "005930": {
+          "bars": [
+            {
+              "date": "20261224",
+              "time": "090000",
+              "volume": "0"
+            },
+            {
+              "date": "20261224",
+              "time": "090100",
+              "volume": "0"
+            },
+            {
+              "date": "20261224",
+              "time": "090200",
+              "volume": "0"
+            },
+            {
+              "date": "20261224",
+              "time": "090300",
+              "volume": "0"
+            },
+            {
+              "date": "20261224",
+              "time": "090400",
+              "volume": "0"
+            },
+            {
+              "date": "20261224",
+              "time": "090500",
+              "volume": "0"
+            },
+            {
+              "date": "20261224",
+              "time": "090600",
+              "volume": "0"
+            },
+            {
+              "date": "20261224",
+              "time": "090700",
+              "volume": "0"
+            },
+            {
+              "date": "20261224",
+              "time": "090800",
+              "volume": "0"
+            },
+            {
+              "date": "20261224",
+              "time": "090900",
+              "volume": "0"
+            }
+          ]
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "zero_baseline"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "005930": {
+          "bars": [
+            {
+              "date": "20261224",
+              "time": "090000",
+              "volume": "10"
+            },
+            {
+              "date": "20261224",
+              "time": "090100",
+              "volume": "10"
+            },
+            {
+              "date": "20261224",
+              "time": "090200",
+              "volume": "10"
+            },
+            {
+              "date": "20261224",
+              "time": "090300",
+              "volume": "10"
+            },
+            {
+              "date": "20261224",
+              "time": "090400",
+              "volume": "10"
+            },
+            {
+              "date": "20261224",
+              "time": "090500",
+              "volume": "25"
+            },
+            {
+              "date": "20261224",
+              "time": "090600",
+              "volume": "25"
+            },
+            {
+              "date": "20261224",
+              "time": "090700",
+              "volume": "25"
+            },
+            {
+              "date": "20261224",
+              "time": "090800",
+              "volume": "25"
+            },
+            {
+              "date": "20261224",
+              "time": "091100",
+              "volume": "25"
+            }
+          ]
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "missing_interval"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "http_429"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "http_429"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "opaque reply"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "unavailable"
+    }
+  }
+]

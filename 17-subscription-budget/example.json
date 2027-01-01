@@ -1,0 +1,11 @@
+{
+  "symbols": [
+    "005930",
+    "000660",
+    "005930"
+  ],
+  "channels": [
+    "domestic.stocks.trades.krx",
+    "domestic.stocks.orderbook.krx"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "tool": {
+    "name": "hana_futures_sessions",
+    "description": "선물 주야간 비교. 코스피200 선물의 주간과 야간 분봉을 나눠 거래량을 합산하고, 마지막 미결제약정에서 첫 미결제약정을 뺍니다. 기본 설정에서는 API 날짜별로 자정 전후를 나눕니다. 관측값이 하나뿐이면 미결제약정 변화량을 구하지 않습니다. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "default": "A0173000",
+          "description": "코스피200 선물 단축코드. 만기 전 종목으로 바꿔 조회"
+        },
+        "base_date": {
+          "type": "string",
+          "default": "AUTO",
+          "description": "기준일 YYYYMMDD, AUTO는 한국의 오늘"
+        },
+        "date_mode": {
+          "type": "string",
+          "default": "separate",
+          "description": "야간 날짜를 분리하거나 달력 날짜로 확인한 경우에만 자정 이전과 연결",
+          "enum": [
+            "separate",
+            "calendar"
+          ]
+        },
+        "bars": {
+          "type": "integer",
+          "default": 240,
+          "description": "각 세션에서 수신할 최대 분봉 수",
+          "minimum": 2,
+          "maximum": 900
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {
+    "minutes": "/v1/domestic/derivatives/candles/minute"
+  },
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

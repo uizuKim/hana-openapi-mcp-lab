@@ -1,0 +1,52 @@
+{
+  "module": "hana_credit_lending",
+  "python_version": "3.11.2",
+  "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+  "os": "Linux x86_64",
+  "input_bytes": 688340,
+  "rounds": 5,
+  "calls": 10,
+  "warmup": 2,
+  "python": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 281.19722,
+      "p95_ms": 310.58076
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 117.79637,
+      "p95_ms": 185.04702
+    },
+    "mcp": {
+      "n": 50,
+      "p50_ms": 64.57915,
+      "p95_ms": 93.27643
+    },
+    "rps": 15.8,
+    "peak_kib": 26416,
+    "cli_peak_kib": 25472,
+    "text_bytes": 19142
+  },
+  "rust": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 56.36903,
+      "p95_ms": 69.6709
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 2.46592,
+      "p95_ms": 2.79557
+    },
+    "mcp": {
+      "n": 50,
+      "p50_ms": 39.24745,
+      "p95_ms": 64.06146
+    },
+    "rps": 25.3,
+    "peak_kib": 13924,
+    "cli_peak_kib": 13056,
+    "text_bytes": 19142
+  }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "args": {},
+    "check": {
+      "rows.0.institution_buy_days": 4,
+      "rows.0.both_buy_days": 2,
+      "rows.0.divergence.0.date": "20261223",
+      "rows.0.divergence.1.pension": -10
+    }
+  },
+  {
+    "args": {
+      "days": 1
+    },
+    "check": {
+      "rows.0.both_buy_days": 0
+    }
+  },
+  {
+    "args": {
+      "days": 6
+    },
+    "check": {
+      "excluded.0.reason": "short_history"
+    }
+  },
+  {
+    "args": {
+      "days": 1,
+      "data": {
+        "005930": {
+          "flows": [
+            {
+              "date": "20261224",
+              "institution_net_buy_quantity": "100",
+              "pension_fund_net_buy_quantity": "0",
+              "financial_investment_net_buy_quantity": "35"
+            }
+          ]
+        }
+      }
+    },
+    "check": {
+      "rows.0.divergence": [],
+      "rows.0.both_buy_days": 0
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "http_429"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "http_429"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "opaque reply"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "unavailable"
+    }
+  }
+]

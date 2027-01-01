@@ -1,0 +1,34 @@
+{
+  "069500": [
+    {
+      "time": "090000",
+      "premium_discount_rate": "0.50",
+      "nav": "10000",
+      "current_price": "10050"
+    },
+    {
+      "time": "090100",
+      "premium_discount_rate": "0.78",
+      "nav": "10000",
+      "current_price": "10078"
+    },
+    {
+      "time": "090200",
+      "premium_discount_rate": "-0.80",
+      "nav": "10000",
+      "current_price": "9920"
+    },
+    {
+      "time": "090300",
+      "premium_discount_rate": "1.0",
+      "nav": "10000",
+      "current_price": "10100"
+    },
+    {
+      "time": "090500",
+      "premium_discount_rate": "0.60",
+      "nav": "10000",
+      "current_price": "10060"
+    }
+  ]
+}

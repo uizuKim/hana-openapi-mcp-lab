@@ -1,0 +1,69 @@
+{
+  "CALL": [
+    {
+      "symbol": "CALL0",
+      "strike_price": "490.00",
+      "atm_code": "ITM",
+      "implied_volatility": "12.00",
+      "open_interest_quantity": "250"
+    },
+    {
+      "symbol": "CALL1",
+      "strike_price": "495.00",
+      "atm_code": "OTM",
+      "implied_volatility": "12.50",
+      "open_interest_quantity": "251"
+    },
+    {
+      "symbol": "CALL2",
+      "strike_price": "500.00",
+      "atm_code": "ATM",
+      "implied_volatility": "13.00",
+      "open_interest_quantity": "252"
+    },
+    {
+      "symbol": "CALL3",
+      "strike_price": "505.00",
+      "atm_code": "OTM",
+      "implied_volatility": "13.50",
+      "open_interest_quantity": "253"
+    },
+    {
+      "symbol": "CALL4",
+      "strike_price": "510.00",
+      "atm_code": "OTM",
+      "implied_volatility": "14.00",
+      "open_interest_quantity": "254"
+    }
+  ],
+  "PUT": [
+    {
+      "symbol": "PUT0",
+      "strike_price": "490.00",
+      "atm_code": "ITM",
+      "implied_volatility": "12.00",
+      "open_interest_quantity": "250"
+    },
+    {
+      "symbol": "PUT1",
+      "strike_price": "495.00",
+      "atm_code": "OTM",
+      "implied_volatility": "12.50",
+      "open_interest_quantity": "251"
+    },
+    {
+      "symbol": "PUT2",
+      "strike_price": "500.00",
+      "atm_code": "ATM",
+      "implied_volatility": "13.00",
+      "open_interest_quantity": "252"
+    },
+    {
+      "symbol": "PUT3",
+      "strike_price": "505.00",
+      "atm_code": "OTM",
+      "implied_volatility": "13.50",
+      "open_interest_quantity": "253"
+    }
+  ]
+}

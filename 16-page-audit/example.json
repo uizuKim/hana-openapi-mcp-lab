@@ -1,0 +1,24 @@
+{
+  "data": {
+    "pages": [
+      {
+        "candles": [
+          {
+            "date": "20261221",
+            "close_price": "70200"
+          }
+        ],
+        "next_cursor": "A"
+      },
+      {
+        "cursor": "A",
+        "candles": [
+          {
+            "date": "20261221",
+            "close_price": "70300"
+          }
+        ]
+      }
+    ]
+  }
+}

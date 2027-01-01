@@ -1,0 +1,51 @@
+[
+  {
+    "args": {},
+    "check": {
+      "atm": 500,
+      "pairs.4.put": null,
+      "pairs.2.call.oi": 252
+    }
+  },
+  {
+    "args": {
+      "radius": 0
+    },
+    "check": {
+      "pairs.0.strike": 500
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "CALL": [],
+        "PUT": []
+      }
+    },
+    "error": "incomplete_session"
+  },
+  {
+    "args": {
+      "data": {
+        "CALL": [
+          {
+            "symbol": "CALL0",
+            "strike_price": "490.00",
+            "atm_code": "ITM",
+            "implied_volatility": "12.00",
+            "open_interest_quantity": "250"
+          },
+          {
+            "symbol": "CALL0",
+            "strike_price": "490.00",
+            "atm_code": "ITM",
+            "implied_volatility": "12.00",
+            "open_interest_quantity": "250"
+          }
+        ],
+        "PUT": []
+      }
+    },
+    "error": "invalid_data"
+  }
+]

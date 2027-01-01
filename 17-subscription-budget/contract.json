@@ -1,0 +1,115 @@
+{
+  "tool": {
+    "name": "hana_subscription_budget",
+    "description": "구독 한도 계산. 종목과 채널의 중복을 제거한 뒤 연결당 30건씩 배치합니다. 같은 연결에서는 구독 요청 사이에 550ms를 두도록 제안합니다. 이미 쓰는 연결 수를 반영하고 남은 용량을 넘는 조합은 미배정으로 집계합니다. 네트워크 연결은 열지 않습니다. 배치 입력과 단일 계획을 구분해 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 120,
+          "default": [
+            "000010",
+            "000020",
+            "000030",
+            "000040",
+            "000050",
+            "000060",
+            "000070",
+            "000080",
+            "000090",
+            "000100",
+            "000110",
+            "000120",
+            "000130",
+            "000140",
+            "000150",
+            "000160",
+            "000170",
+            "000180",
+            "000190",
+            "000200"
+          ],
+          "description": "조회할 종목코드입니다. 같은 종목은 한 번만 처리합니다."
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "domestic.stocks.trades.krx",
+              "domestic.stocks.orderbook.krx",
+              "domestic.stocks.orderbook.nxt"
+            ]
+          },
+          "maxItems": 12,
+          "default": [
+            "domestic.stocks.trades.krx",
+            "domestic.stocks.orderbook.krx"
+          ],
+          "description": "KRX 체결과 KRX·NXT 호가 중 구독할 채널 목록"
+        },
+        "available_connections": {
+          "type": "integer",
+          "default": 2,
+          "description": "같은 App Key에서 다른 프로그램이 쓰는 연결을 제외한 빈 연결 수",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "show": {
+          "type": "integer",
+          "default": 3,
+          "description": "배치 입력에서 상세 결과를 표시할 최대 계획 수",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "data": {
+          "type": "object",
+          "description": "입력 데이터. 생략하면 공개용 합성 예시를 사용합니다. 실제 응답 원문이나 인증 정보는 입력하지 마세요."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {},
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

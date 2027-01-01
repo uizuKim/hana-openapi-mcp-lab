@@ -1,0 +1,162 @@
+{
+  "005930": {
+    "daily": [
+      {
+        "date": "20261224",
+        "close_price": "9500"
+      },
+      {
+        "date": "20261223",
+        "close_price": "9600"
+      },
+      {
+        "date": "20261222",
+        "close_price": "9700"
+      },
+      {
+        "date": "20261221",
+        "close_price": "9800"
+      },
+      {
+        "date": "20261218",
+        "close_price": "9900"
+      },
+      {
+        "date": "20261217",
+        "close_price": "10000"
+      }
+    ],
+    "flows": [
+      {
+        "date": "20261224",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "140"
+      },
+      {
+        "date": "20261223",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "130"
+      },
+      {
+        "date": "20261222",
+        "foreign_net_buy_quantity": "-200",
+        "institution_net_buy_quantity": "120"
+      },
+      {
+        "date": "20261221",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "110"
+      },
+      {
+        "date": "20261218",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "100"
+      }
+    ]
+  },
+  "000660": {
+    "daily": [
+      {
+        "date": "20261224",
+        "close_price": "10250"
+      },
+      {
+        "date": "20261223",
+        "close_price": "10200"
+      },
+      {
+        "date": "20261222",
+        "close_price": "10150"
+      },
+      {
+        "date": "20261221",
+        "close_price": "10100"
+      },
+      {
+        "date": "20261218",
+        "close_price": "10050"
+      },
+      {
+        "date": "20261217",
+        "close_price": "10000"
+      }
+    ],
+    "flows": [
+      {
+        "date": "20261224",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "140"
+      },
+      {
+        "date": "20261223",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "130"
+      },
+      {
+        "date": "20261222",
+        "foreign_net_buy_quantity": "-200",
+        "institution_net_buy_quantity": "120"
+      },
+      {
+        "date": "20261221",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "110"
+      },
+      {
+        "date": "20261218",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "100"
+      }
+    ]
+  },
+  "035420": {
+    "daily": [
+      {
+        "date": "20261224",
+        "close_price": "9500"
+      },
+      {
+        "date": "20261223",
+        "close_price": "9600"
+      },
+      {
+        "date": "20261222",
+        "close_price": "9700"
+      },
+      {
+        "date": "20261221",
+        "close_price": "9800"
+      },
+      {
+        "date": "20261218",
+        "close_price": "9900"
+      },
+      {
+        "date": "20261217",
+        "close_price": "10000"
+      }
+    ],
+    "flows": [
+      {
+        "date": "20261224",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "140"
+      },
+      {
+        "date": "20261223",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "130"
+      },
+      {
+        "date": "20261222",
+        "foreign_net_buy_quantity": "-200",
+        "institution_net_buy_quantity": "120"
+      },
+      {
+        "date": "20261221",
+        "foreign_net_buy_quantity": "300",
+        "institution_net_buy_quantity": "110"
+      }
+    ]
+  }
+}

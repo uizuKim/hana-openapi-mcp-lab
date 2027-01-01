@@ -1,0 +1,52 @@
+{
+  "module": "hana_flow_price",
+  "python_version": "3.11.2",
+  "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+  "os": "Linux x86_64",
+  "input_bytes": 73822,
+  "rounds": 5,
+  "calls": 200,
+  "warmup": 20,
+  "python": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 105.69616,
+      "p95_ms": 126.8876
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 82.83569,
+      "p95_ms": 126.05915
+    },
+    "mcp": {
+      "n": 1000,
+      "p50_ms": 5.10314,
+      "p95_ms": 12.15755
+    },
+    "rps": 169.4,
+    "peak_kib": 21124,
+    "cli_peak_kib": 20864,
+    "text_bytes": 14407
+  },
+  "rust": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 5.12561,
+      "p95_ms": 7.62759
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 2.05088,
+      "p95_ms": 2.26281
+    },
+    "mcp": {
+      "n": 1000,
+      "p50_ms": 2.17881,
+      "p95_ms": 11.12626
+    },
+    "rps": 294.7,
+    "peak_kib": 4232,
+    "cli_peak_kib": 3712,
+    "text_bytes": 14407
+  }
+}

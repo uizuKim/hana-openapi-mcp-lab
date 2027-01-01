@@ -1,0 +1,78 @@
+{
+  "tool": {
+    "name": "hana_claim_check",
+    "description": "AI 답변 검산. 최근 N거래일 연속으로 주가가 올랐다는 주장을 KRX 수정 종가 N+1개로 검산합니다. 보합과 하락은 반례로 표시합니다. 종가가 부족하면 판정을 보류합니다. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "default": "005930",
+          "description": "국내주식 종목코드 6자리"
+        },
+        "days": {
+          "type": "integer",
+          "default": 5,
+          "description": "연속 상승을 주장한 거래일 수",
+          "minimum": 1,
+          "maximum": 250
+        },
+        "as_of": {
+          "type": "string",
+          "default": "AUTO",
+          "description": "기준일(YYYYMMDD)입니다. AUTO를 선택하면 서버 조회에는 한국 시간으로 어제, 재생에는 자료의 마지막 날짜를 씁니다."
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {
+    "daily": "/v1/domestic/stocks/candles/daily"
+  },
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

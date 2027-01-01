@@ -1,0 +1,102 @@
+[
+  {
+    "args": {},
+    "check": {
+      "rows.0.gap_pp": -1.5,
+      "rows.0.reversed": true,
+      "rows.1.reversed": false,
+      "rows.0.session": "0"
+    }
+  },
+  {
+    "args": {
+      "market_code": "NS"
+    },
+    "check": {
+      "rows": [],
+      "excluded.0.reason": "inconsistent_symbol"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "F"
+      ],
+      "data": {
+        "F": {
+          "local": {
+            "currency": "EUR",
+            "session": "0",
+            "current_price": "101.20",
+            "change_rate": "1.2"
+          },
+          "krw": {
+            "converted_current_price": "138200",
+            "converted_current_price_change_rate": "-0.3",
+            "exchange_rate": "1365.6"
+          },
+          "market_code": "DN"
+        }
+      }
+    },
+    "check": {
+      "rows": []
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "AAPL"
+      ],
+      "data": {
+        "AAPL": {
+          "local": {
+            "currency": "USD",
+            "session": "0",
+            "current_price": "101.20",
+            "change_rate": "0"
+          },
+          "krw": {
+            "converted_current_price": "138200",
+            "converted_current_price_change_rate": "-0.3",
+            "exchange_rate": "1365.6"
+          },
+          "market_code": "DN"
+        }
+      }
+    },
+    "check": {
+      "rows.0.reversed": false
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "AAPL"
+      ],
+      "data": {
+        "AAPL": {
+          "error": "http_429"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "http_429"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "AAPL"
+      ],
+      "data": {
+        "AAPL": {
+          "error": "opaque reply"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "unavailable"
+    }
+  }
+]

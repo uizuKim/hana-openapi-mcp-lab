@@ -1,0 +1,74 @@
+{
+  "tool": {
+    "name": "hana_futures_expiry",
+    "description": "해외선물 만기 조회. CME 선물 목록의 시세용 표준종목코드로 거래조건을 찾아 최종거래일과 한국 거래시간, 틱 가치를 표시합니다. 주문용 코드에서 시세용 코드를 추정하지 않습니다. 목록 앞에서부터 정해진 수만큼 뽑은 후보만 만기순으로 정렬합니다. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "prefix": {
+          "type": "string",
+          "default": "ES",
+          "description": "CME 시세용 표준종목코드 접두어. *는 전체"
+        },
+        "limit": {
+          "type": "integer",
+          "default": 5,
+          "description": "목록에서 조회할 최대 월물 수",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {
+    "symbols": "/v1/overseas/derivatives/symbols/by-exchange",
+    "contract": "/v1/overseas/derivatives/contracts"
+  },
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

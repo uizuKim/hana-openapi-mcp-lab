@@ -1,0 +1,5 @@
+{
+  "live": true,
+  "row_limit": 60,
+  "same_second": "skip"
+}

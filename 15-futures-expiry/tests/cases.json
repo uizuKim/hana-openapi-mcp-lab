@@ -1,0 +1,70 @@
+[
+  {
+    "args": {},
+    "check": {
+      "contracts.0.standard_symbol": "ESH7",
+      "contracts.0.overnight": true,
+      "missing": [
+        "ESU7"
+      ],
+      "omitted": 0
+    }
+  },
+  {
+    "args": {
+      "limit": 1
+    },
+    "check": {
+      "contracts.0.standard_symbol": "ESM7",
+      "omitted": 2
+    }
+  },
+  {
+    "args": {
+      "prefix": "ZZZ"
+    },
+    "check": {
+      "contracts": [],
+      "missing": []
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbols": [
+          {
+            "standard_symbol": "ESM7",
+            "symbol": "ESM27"
+          },
+          {
+            "standard_symbol": "ESH7",
+            "symbol": "ESH27"
+          },
+          {
+            "standard_symbol": "ESU7",
+            "symbol": "ESU27"
+          }
+        ],
+        "contracts": {
+          "ESH27": {
+            "date": "20261224",
+            "last_trading_date": "20270319",
+            "start_time_2": "080000",
+            "end_time_2": "070000",
+            "tick_value": "12.50",
+            "currency": "USD",
+            "remaining_days": "85"
+          }
+        }
+      }
+    },
+    "check": {
+      "contracts": [],
+      "missing": [
+        "ESM7",
+        "ESH7",
+        "ESU7"
+      ]
+    }
+  }
+]

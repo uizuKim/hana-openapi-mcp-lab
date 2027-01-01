@@ -1,0 +1,28 @@
+{
+  "005930": [
+    {
+      "time": "090000",
+      "total_net_buy_amount": "100"
+    },
+    {
+      "time": "090100",
+      "total_net_buy_amount": "0"
+    },
+    {
+      "time": "090200",
+      "total_net_buy_amount": "-20"
+    },
+    {
+      "time": "090300",
+      "total_net_buy_amount": "-300"
+    },
+    {
+      "time": "090400",
+      "total_net_buy_amount": "50"
+    },
+    {
+      "time": "090500",
+      "total_net_buy_amount": "-35"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "tool": {
+    "name": "hana_reconnect_audit",
+    "description": "재접속 후 수신 공백 진단. 연결이 끊긴 뒤 재구독까지 걸린 시간과 첫 체결을 받기까지 걸린 시간을 나눠 봅니다. KRX 당일 체결의 누적 거래량으로 두 기록 사이를 대조합니다. 재접속 뒤 처음 받은 체결은 중간 거래량에서 뺍니다. 날짜가 다르거나 앞뒤 체결 또는 중간 이력이 부족하면 미확인으로 둡니다. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "default": "005930",
+          "description": "국내주식 종목코드 6자리"
+        },
+        "row_limit": {
+          "type": "integer",
+          "default": 100,
+          "description": "서버에서 받을 당일 체결 수입니다. 최대 25페이지까지 조회합니다.",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "observation": {
+          "type": "object",
+          "default": {},
+          "description": "당일 단절 기록에 date, symbol, exchange, gaps를 지정합니다. 모든 구간의 양쪽 체결이 KRX 정규장에 속하면 REGULAR로 조회합니다. 기록이 없으면 한국 시각에 따라 이력만 조회합니다."
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {
+    "trades": "/v1/domestic/stocks/trades"
+  },
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

@@ -1,0 +1,972 @@
+[
+  {
+    "args": {},
+    "check": {
+      "time_label": "END",
+      "compared": 2,
+      "included_trades": 5,
+      "ignored_trades": 1,
+      "differences.0.fields.volume": {
+        "ticks": 7,
+        "candle": 8
+      },
+      "differences.0.minute": "090100",
+      "exact_matches.END": 1
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090015",
+        "end": "090235",
+        "trades": [
+          {
+            "trade_time": "090010",
+            "current_price": "70000",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090010",
+            "current_price": "70200",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090051",
+            "current_price": "70100",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "70300",
+            "volume": "4"
+          },
+          {
+            "trade_time": "090159",
+            "current_price": "70200",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090201",
+            "current_price": "70200",
+            "volume": "7"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090200",
+            "open_price": "70300",
+            "high_price": "70300",
+            "low_price": "70200",
+            "close_price": "70200",
+            "volume": "8"
+          },
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "70000",
+            "high_price": "70200",
+            "low_price": "70000",
+            "close_price": "70100",
+            "volume": "6"
+          }
+        ]
+      }
+    },
+    "check": {
+      "time_label": "UNRESOLVED",
+      "compared": 0,
+      "complete_minutes": 1
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090235",
+        "trades": [
+          {
+            "trade_time": "090010",
+            "current_price": "70000",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090010",
+            "current_price": "70200",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090051",
+            "current_price": "70100",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "70300",
+            "volume": "4"
+          },
+          {
+            "trade_time": "090159",
+            "current_price": "70200",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090201",
+            "current_price": "70200",
+            "volume": "7"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090000",
+            "open_price": "70000",
+            "high_price": "70200",
+            "low_price": "70000",
+            "close_price": "70100",
+            "volume": "6"
+          }
+        ]
+      }
+    },
+    "check": {
+      "time_label": "START",
+      "differences.0.reason": "missing_candle"
+    }
+  },
+  {
+    "args": {
+      "time_label": "END",
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090235",
+        "trades": [],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090200",
+            "open_price": "70300",
+            "high_price": "70300",
+            "low_price": "70200",
+            "close_price": "70200",
+            "volume": "8"
+          },
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "70000",
+            "high_price": "70200",
+            "low_price": "70000",
+            "close_price": "70100",
+            "volume": "6"
+          }
+        ]
+      }
+    },
+    "check": {
+      "differences.0.reason": "missing_trades",
+      "compared": 0
+    }
+  },
+  {
+    "args": {
+      "time_label": "END",
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090235",
+        "trades": [
+          {
+            "trade_time": "090010",
+            "current_price": "70000",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090010",
+            "current_price": "70200",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090051",
+            "current_price": "70100",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "70300",
+            "volume": "4"
+          },
+          {
+            "trade_time": "090159",
+            "current_price": "70200",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090201",
+            "current_price": "70200",
+            "volume": "7"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090200",
+            "open_price": "70300",
+            "high_price": "70300",
+            "low_price": "70200",
+            "close_price": "70200",
+            "volume": "7"
+          },
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "70000",
+            "high_price": "70200",
+            "low_price": "70000",
+            "close_price": "70100",
+            "volume": "6"
+          }
+        ]
+      }
+    },
+    "check": {
+      "differences": [],
+      "compared": 2
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090235",
+        "trades": [
+          {
+            "trade_time": "090201",
+            "current_price": "70200",
+            "volume": "7"
+          },
+          {
+            "trade_time": "090159",
+            "current_price": "70200",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "70300",
+            "volume": "4"
+          },
+          {
+            "trade_time": "090051",
+            "current_price": "70100",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090010",
+            "current_price": "70200",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090010",
+            "current_price": "70000",
+            "volume": "3"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090200",
+            "open_price": "70300",
+            "high_price": "70300",
+            "low_price": "70200",
+            "close_price": "70200",
+            "volume": "8"
+          },
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "70000",
+            "high_price": "70200",
+            "low_price": "70000",
+            "close_price": "70100",
+            "volume": "6"
+          }
+        ]
+      }
+    },
+    "error": "invalid_time"
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090059",
+        "trades": [
+          {
+            "trade_time": "090010",
+            "current_price": "70000",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090010",
+            "current_price": "70200",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090051",
+            "current_price": "70100",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "70300",
+            "volume": "4"
+          },
+          {
+            "trade_time": "090159",
+            "current_price": "70200",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090201",
+            "current_price": "70200",
+            "volume": "7"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090200",
+            "open_price": "70300",
+            "high_price": "70300",
+            "low_price": "70200",
+            "close_price": "70200",
+            "volume": "8"
+          },
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "70000",
+            "high_price": "70200",
+            "low_price": "70000",
+            "close_price": "70100",
+            "volume": "6"
+          }
+        ]
+      }
+    },
+    "error": "incomplete_session"
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090235",
+        "trades": [
+          {
+            "trade_time": "090010",
+            "current_price": "70000",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090010",
+            "current_price": "70200",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090051",
+            "current_price": "70100",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "70300",
+            "volume": "4"
+          },
+          {
+            "trade_time": "090159",
+            "current_price": "70200",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090201",
+            "current_price": "70200",
+            "volume": "7"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090200",
+            "open_price": "70300",
+            "high_price": "70300",
+            "low_price": "70200",
+            "close_price": "70200",
+            "volume": "8"
+          },
+          {
+            "date": "20261215",
+            "time": "090200",
+            "open_price": "70300",
+            "high_price": "70300",
+            "low_price": "70200",
+            "close_price": "70200",
+            "volume": "8"
+          }
+        ]
+      }
+    },
+    "error": "duplicate_date"
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "NXT",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090235",
+        "trades": [
+          {
+            "trade_time": "090010",
+            "current_price": "70000",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090010",
+            "current_price": "70200",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090051",
+            "current_price": "70100",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "70300",
+            "volume": "4"
+          },
+          {
+            "trade_time": "090159",
+            "current_price": "70200",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090201",
+            "current_price": "70200",
+            "volume": "7"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090200",
+            "open_price": "70300",
+            "high_price": "70300",
+            "low_price": "70200",
+            "close_price": "70200",
+            "volume": "8"
+          },
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "70000",
+            "high_price": "70200",
+            "low_price": "70000",
+            "close_price": "70100",
+            "volume": "6"
+          }
+        ]
+      }
+    },
+    "error": "invalid_data"
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090235",
+        "trades": [
+          {
+            "trade_time": "090010",
+            "current_price": "70000",
+            "volume": "3",
+            "trade_date": "20261216"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090200",
+            "open_price": "70300",
+            "high_price": "70300",
+            "low_price": "70200",
+            "close_price": "70200",
+            "volume": "8"
+          },
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "70000",
+            "high_price": "70200",
+            "low_price": "70000",
+            "close_price": "70100",
+            "volume": "6"
+          }
+        ]
+      }
+    },
+    "error": "invalid_date"
+  },
+  {
+    "args": {
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ADJUSTED",
+        "start": "090000",
+        "end": "090235",
+        "trades": [
+          {
+            "trade_time": "090010",
+            "current_price": "70000",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090010",
+            "current_price": "70200",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090051",
+            "current_price": "70100",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "70300",
+            "volume": "4"
+          },
+          {
+            "trade_time": "090159",
+            "current_price": "70200",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090201",
+            "current_price": "70200",
+            "volume": "7"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090200",
+            "open_price": "70300",
+            "high_price": "70300",
+            "low_price": "70200",
+            "close_price": "70200",
+            "volume": "8"
+          },
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "70000",
+            "high_price": "70200",
+            "low_price": "70000",
+            "close_price": "70100",
+            "volume": "6"
+          }
+        ]
+      }
+    },
+    "error": "invalid_data"
+  },
+  {
+    "args": {
+      "symbol": "000660"
+    },
+    "error": "inconsistent_symbol"
+  },
+  {
+    "args": {
+      "zero_second": "PREVIOUS",
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090101",
+        "partial_first": true,
+        "trades": [
+          {
+            "trade_time": "090000",
+            "current_price": "98",
+            "volume": "12"
+          },
+          {
+            "trade_time": "090001",
+            "current_price": "100",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090052",
+            "current_price": "110",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "99",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "102",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090101",
+            "current_price": "101",
+            "volume": "4"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "100",
+            "high_price": "110",
+            "low_price": "99",
+            "close_price": "102",
+            "volume": "7"
+          }
+        ]
+      }
+    },
+    "check": {
+      "zero_second": "PREVIOUS",
+      "time_label": "END",
+      "included_trades": 4,
+      "ignored_trades": 2,
+      "exact_matches.END": 1,
+      "complete_minutes": 1,
+      "compared": 1,
+      "differences": []
+    }
+  },
+  {
+    "args": {
+      "zero_second": "CURRENT",
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090101",
+        "partial_first": false,
+        "trades": [
+          {
+            "trade_time": "090000",
+            "current_price": "98",
+            "volume": "12"
+          },
+          {
+            "trade_time": "090001",
+            "current_price": "100",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090052",
+            "current_price": "110",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "99",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "102",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090101",
+            "current_price": "101",
+            "volume": "4"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "100",
+            "high_price": "110",
+            "low_price": "99",
+            "close_price": "102",
+            "volume": "7"
+          }
+        ]
+      },
+      "time_label": "END"
+    },
+    "check": {
+      "differences.0.minute": "090000",
+      "included_trades": 3,
+      "differences.0.fields.volume": {
+        "ticks": 17,
+        "candle": 7
+      },
+      "differences.0.fields.open_price.ticks": 98
+    }
+  },
+  {
+    "args": {
+      "zero_second": "PREVIOUS",
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090100",
+        "partial_first": true,
+        "trades": [
+          {
+            "trade_time": "090000",
+            "current_price": "98",
+            "volume": "12"
+          },
+          {
+            "trade_time": "090001",
+            "current_price": "100",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090052",
+            "current_price": "110",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "99",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "102",
+            "volume": "1"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "100",
+            "high_price": "110",
+            "low_price": "99",
+            "close_price": "102",
+            "volume": "7"
+          }
+        ]
+      }
+    },
+    "error": "incomplete_session"
+  },
+  {
+    "args": {
+      "zero_second": "PREVIOUS",
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090001",
+        "end": "090101",
+        "partial_first": true,
+        "trades": [
+          {
+            "trade_time": "090001",
+            "current_price": "100",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090052",
+            "current_price": "110",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "99",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "102",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090101",
+            "current_price": "101",
+            "volume": "4"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "090100",
+            "open_price": "100",
+            "high_price": "110",
+            "low_price": "99",
+            "close_price": "102",
+            "volume": "7"
+          }
+        ]
+      }
+    },
+    "error": "incomplete_session"
+  },
+  {
+    "args": {
+      "zero_second": "PREVIOUS",
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "000000",
+        "end": "000101",
+        "trades": [
+          {
+            "trade_time": "000000",
+            "current_price": "90",
+            "volume": "1"
+          },
+          {
+            "trade_time": "000001",
+            "current_price": "100",
+            "volume": "2"
+          },
+          {
+            "trade_time": "000100",
+            "current_price": "110",
+            "volume": "3"
+          }
+        ],
+        "candles": [
+          {
+            "date": "20261215",
+            "time": "000000",
+            "open_price": "100",
+            "high_price": "110",
+            "low_price": "100",
+            "close_price": "110",
+            "volume": "5"
+          }
+        ]
+      }
+    },
+    "check": {
+      "zero_second": "PREVIOUS",
+      "time_label": "START",
+      "included_trades": 2,
+      "ignored_trades": 1,
+      "compared": 1,
+      "differences": []
+    }
+  },
+  {
+    "args": {
+      "zero_second": "PREVIOUS",
+      "data": {
+        "symbol": "005930",
+        "date": "20261215",
+        "exchange": "KRX",
+        "price_adjustment_type": "ORIGINAL",
+        "start": "090000",
+        "end": "090101",
+        "partial_first": true,
+        "trades": [
+          {
+            "trade_time": "090000",
+            "current_price": "98",
+            "volume": "12"
+          },
+          {
+            "trade_time": "090001",
+            "current_price": "100",
+            "volume": "2"
+          },
+          {
+            "trade_time": "090052",
+            "current_price": "110",
+            "volume": "3"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "99",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090100",
+            "current_price": "102",
+            "volume": "1"
+          },
+          {
+            "trade_time": "090101",
+            "current_price": "101",
+            "volume": "4"
+          }
+        ],
+        "candles": []
+      }
+    },
+    "check": {
+      "zero_second": "PREVIOUS",
+      "time_label": "UNRESOLVED",
+      "compared": 0,
+      "included_trades": 4
+    }
+  },
+  {
+    "args": {
+      "zero_second": "NEXT"
+    },
+    "error": "invalid_argument"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "args": {},
+    "check": {
+      "rows.0.credit.delta_shares": 200,
+      "rows.0.lending.delta_shares": -150,
+      "rows.0.opposite": true,
+      "rows.0.credit.end": "20261224",
+      "rows.0.lending.end": "20261223"
+    }
+  },
+  {
+    "args": {
+      "observations": 4
+    },
+    "check": {
+      "excluded.0.reason": "short_history"
+    }
+  },
+  {
+    "args": {
+      "observations": 2
+    },
+    "check": {
+      "rows.0.credit.delta_shares": 180
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "005930": {
+          "credit": [
+            {
+              "settlement_date": "20261224",
+              "margin_loan_balance_quantity": "1200"
+            },
+            {
+              "settlement_date": "20261222",
+              "margin_loan_balance_quantity": "1000"
+            },
+            {
+              "settlement_date": "20261223",
+              "margin_loan_balance_quantity": "1020"
+            }
+          ],
+          "lending": [
+            {
+              "date": "20261221",
+              "balance_quantity": "500"
+            },
+            {
+              "date": "20261222",
+              "balance_quantity": "400"
+            },
+            {
+              "date": "20261223",
+              "balance_quantity": "350"
+            },
+            {
+              "date": "20261221",
+              "balance_quantity": "500"
+            }
+          ]
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "duplicate_date"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "http_429"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "http_429"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "opaque reply"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "unavailable"
+    }
+  },
+  {
+    "args": {
+      "date_mode": "common",
+      "observations": 2
+    },
+    "check": {
+      "rows.0.credit.start": "20261222",
+      "rows.0.lending.start": "20261222",
+      "rows.0.credit.end": "20261223",
+      "rows.0.lending.end": "20261223",
+      "rows.0.opposite": true
+    }
+  },
+  {
+    "args": {
+      "date_mode": "common"
+    },
+    "check": {
+      "excluded.0.reason": "short_history"
+    }
+  }
+]

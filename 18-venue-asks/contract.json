@@ -1,0 +1,78 @@
+{
+  "tool": {
+    "name": "hana_venue_asks",
+    "description": "KRX·NXT 호가 비교. 한 종목의 KRX·NXT 최우선 매도호가를 접수 시각에 맞춰 비교합니다. 장 운영 구간이 같고 시각 차이가 허용 범위 안에 있어야 합니다. 한쪽 호가가 없을 때, 시각이 거꾸로 갈 때, 허용 시차를 넘을 때를 구분합니다. 가격 차이로 체결 가능 여부나 수익을 판단하지 않습니다. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "default": "005930",
+          "description": "국내주식 종목코드 6자리"
+        },
+        "max_skew_seconds": {
+          "type": "integer",
+          "default": 2,
+          "description": "허용할 최대 호가 접수 시차(초)",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "capture_seconds": {
+          "type": "integer",
+          "default": 5,
+          "description": "실시간 관찰 시간(초)",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {},
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

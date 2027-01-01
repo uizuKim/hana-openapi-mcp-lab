@@ -1,0 +1,40 @@
+{
+  "data": {
+    "symbol": "005930",
+    "date": "20261215",
+    "exchange": "KRX",
+    "trades": [
+      {
+        "time": "101008",
+        "trade_exchange": "KRX",
+        "volume": "1",
+        "accumulated_volume": "118"
+      },
+      {
+        "time": "101005",
+        "trade_exchange": "KRX",
+        "volume": "2",
+        "accumulated_volume": "117"
+      }
+    ],
+    "gaps": [
+      {
+        "disconnected_at": "101001",
+        "resubscribed_at": "101004",
+        "received_at": "101006",
+        "before": {
+          "trade_date": "20261215",
+          "trade_time": "101000",
+          "accumulated_volume": "100",
+          "volume": "3"
+        },
+        "after": {
+          "trade_date": "20261215",
+          "trade_time": "101005",
+          "accumulated_volume": "117",
+          "volume": "2"
+        }
+      }
+    ]
+  }
+}

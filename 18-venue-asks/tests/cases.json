@@ -1,0 +1,227 @@
+[
+  {
+    "args": {},
+    "check": {
+      "latest.krx_minus_nxt_krw": 100,
+      "latest.skew_seconds": 1,
+      "time_reversals": 1,
+      "outside_tolerance": 1,
+      "comparable": 2
+    }
+  },
+  {
+    "args": {
+      "max_skew_seconds": 0
+    },
+    "check": {
+      "comparable": 0,
+      "latest.status": "stale",
+      "last_comparable": null
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "frames": [
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.nxt",
+            "data": {
+              "quote_received_time": "100001",
+              "market_session": "20",
+              "ask_price_1": "70000"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "latest.status": "missing_krx"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "frames": [
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.krx",
+            "data": {
+              "quote_received_time": "100000",
+              "market_session": "20",
+              "ask_price_1": "70100"
+            }
+          },
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.nxt",
+            "data": {
+              "quote_received_time": "100001",
+              "market_session": "20",
+              "ask_price_1": "70000"
+            }
+          },
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.nxt",
+            "data": {
+              "quote_received_time": "100005",
+              "market_session": "20",
+              "ask_price_1": "69800"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "latest.status": "stale",
+      "last_comparable.krx_minus_nxt_krw": 100
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "frames": [
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.krx",
+            "data": {
+              "quote_received_time": "100000",
+              "market_session": "20",
+              "ask_price_1": "70100"
+            }
+          },
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.nxt",
+            "data": {
+              "quote_received_time": "100002",
+              "market_session": "20",
+              "ask_price_1": "0"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "latest.status": "no_ask"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "frames": [
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.krx",
+            "data": {
+              "quote_received_time": "100000",
+              "market_session": "20",
+              "ask_price_1": "70100"
+            }
+          },
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.nxt",
+            "data": {
+              "quote_received_time": "100002",
+              "market_session": "21",
+              "ask_price_1": "71000"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "latest.status": "session_mismatch"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "frames": [
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.nxt",
+            "data": {
+              "quote_received_time": "100001",
+              "market_session": "20",
+              "ask_price_1": "70000"
+            }
+          },
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.krx",
+            "data": {
+              "quote_received_time": "100003",
+              "market_session": "20",
+              "ask_price_1": "69000"
+            }
+          }
+        ]
+      }
+    },
+    "check": {
+      "latest.skew_seconds": 2,
+      "latest.krx_minus_nxt_krw": -1000
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "frames": [
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.krx",
+            "data": {
+              "quote_received_time": "256100",
+              "market_session": "20",
+              "ask_price_1": "1"
+            }
+          }
+        ]
+      }
+    },
+    "error": "invalid_time"
+  },
+  {
+    "args": {
+      "data": {
+        "frames": []
+      }
+    },
+    "error": "no_frames"
+  },
+  {
+    "args": {
+      "symbol": "123456"
+    },
+    "error": "inconsistent_symbol"
+  },
+  {
+    "args": {
+      "data": {
+        "frames": [
+          {
+            "type": "message",
+            "symbol": "005930",
+            "channel": "domestic.stocks.orderbook.krx",
+            "data": null
+          }
+        ]
+      }
+    },
+    "error": "invalid_data"
+  }
+]

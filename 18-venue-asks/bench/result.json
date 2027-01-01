@@ -1,0 +1,52 @@
+{
+  "module": "hana_venue_asks",
+  "python_version": "3.11.2",
+  "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+  "os": "Linux x86_64",
+  "input_bytes": 16300021,
+  "rounds": 5,
+  "calls": 4,
+  "warmup": 2,
+  "python": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 491.50954,
+      "p95_ms": 762.76102
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 31.0493,
+      "p95_ms": 63.63782
+    },
+    "mcp": {
+      "n": 20,
+      "p50_ms": 439.23732,
+      "p95_ms": 693.75928
+    },
+    "rps": 2.0,
+    "peak_kib": 137984,
+    "cli_peak_kib": 122496,
+    "text_bytes": 476
+  },
+  "rust": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 300.85951,
+      "p95_ms": 397.14325
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 1.53208,
+      "p95_ms": 1.96828
+    },
+    "mcp": {
+      "n": 20,
+      "p50_ms": 204.64226,
+      "p95_ms": 232.58143
+    },
+    "rps": 4.8,
+    "peak_kib": 190292,
+    "cli_peak_kib": 188544,
+    "text_bytes": 476
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "module": "hana_reconnect_audit",
+  "python_version": "3.11.2",
+  "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+  "os": "Linux x86_64",
+  "input_bytes": 8372218,
+  "rounds": 5,
+  "calls": 4,
+  "warmup": 2,
+  "python": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 375.66021,
+      "p95_ms": 771.08816
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 64.80917,
+      "p95_ms": 139.44773
+    },
+    "mcp": {
+      "n": 20,
+      "p50_ms": 312.1081,
+      "p95_ms": 673.50868
+    },
+    "rps": 2.6,
+    "peak_kib": 95516,
+    "cli_peak_kib": 89660,
+    "text_bytes": 13455
+  },
+  "rust": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 212.82776,
+      "p95_ms": 615.74994
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 1.85959,
+      "p95_ms": 2.2339
+    },
+    "mcp": {
+      "n": 20,
+      "p50_ms": 146.13475,
+      "p95_ms": 180.23119
+    },
+    "rps": 6.7,
+    "peak_kib": 109448,
+    "cli_peak_kib": 101632,
+    "text_bytes": 13455
+  }
+}

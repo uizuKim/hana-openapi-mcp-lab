@@ -1,0 +1,92 @@
+{
+  "tool": {
+    "name": "hana_minute_reconcile",
+    "description": "체결로 만든 1분봉 검증. KRX 체결로 1분봉을 만들고 원주가 분봉의 시가·고가·저가·종가·거래량과 비교해 차이가 난 항목만 표시합니다. 온전히 수집한 분만 비교하고 같은 초의 체결 순서를 유지합니다. 분봉 시각이 시작인지 종료인지 구별하기 어려우면 판정을 보류합니다. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "default": "005930",
+          "description": "국내주식 종목코드 6자리"
+        },
+        "time_label": {
+          "type": "string",
+          "default": "AUTO",
+          "description": "공식 분봉 time의 의미. AUTO는 시가·고가·저가·종가·거래량이 모두 같은 분이 더 많은 쪽을 선택합니다.",
+          "enum": [
+            "AUTO",
+            "START",
+            "END"
+          ]
+        },
+        "zero_second": {
+          "type": "string",
+          "default": "CURRENT",
+          "description": "매분 00초 체결을 CURRENT는 해당 분에, PREVIOUS는 직전 분에 넣습니다. REST 봉의 시각 표기와 별도로 선택합니다.",
+          "enum": [
+            "CURRENT",
+            "PREVIOUS"
+          ]
+        },
+        "capture_seconds": {
+          "type": "integer",
+          "default": 125,
+          "description": "실시간 체결 수집 시간(초). 첫 분과 마지막 분을 제외합니다.",
+          "minimum": 5,
+          "maximum": 180
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {
+    "minutes": "/v1/domestic/stocks/candles/minute"
+  },
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

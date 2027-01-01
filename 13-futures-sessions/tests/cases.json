@@ -1,0 +1,73 @@
+[
+  {
+    "args": {},
+    "check": {
+      "day.0.volume": 500,
+      "day.0.oi_delta": 9,
+      "night.0.oi_delta": null,
+      "night.1.volume": 25
+    }
+  },
+  {
+    "args": {
+      "date_mode": "calendar"
+    },
+    "check": {
+      "night.0.oi_delta": -5,
+      "night.0.volume": 55
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "day": [],
+        "night": []
+      }
+    },
+    "check": {
+      "day": [],
+      "night": []
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "day": [
+          {
+            "date": "20261224",
+            "time": "090000",
+            "volume": "200",
+            "open_interest_quantity": "501"
+          },
+          {
+            "date": "20261224",
+            "time": "090100",
+            "volume": "300",
+            "open_interest_quantity": "510"
+          },
+          {
+            "date": "20261224",
+            "time": "090000",
+            "volume": "200",
+            "open_interest_quantity": "501"
+          }
+        ],
+        "night": [
+          {
+            "date": "20261223",
+            "time": "235900",
+            "volume": "30",
+            "open_interest_quantity": "490"
+          },
+          {
+            "date": "20261224",
+            "time": "000000",
+            "volume": "25",
+            "open_interest_quantity": "485"
+          }
+        ]
+      }
+    },
+    "error": "invalid_time"
+  }
+]

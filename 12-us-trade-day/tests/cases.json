@@ -1,0 +1,75 @@
+[
+  {
+    "args": {},
+    "check": {
+      "days.0.volume": 33,
+      "days.0.bars": 3,
+      "days.0.kst_last": "20261223000100",
+      "days.1.volume": 13
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "bars": [
+          {
+            "kst_date": "20261222",
+            "kst_time": "235900",
+            "local_trade_date": "20261222",
+            "volume": "10"
+          },
+          {
+            "kst_date": "20261223",
+            "kst_time": "000000",
+            "local_trade_date": "20261222",
+            "volume": "11"
+          },
+          {
+            "kst_date": "20261223",
+            "kst_time": "000100",
+            "local_trade_date": "20261222",
+            "volume": "12"
+          },
+          {
+            "kst_date": "20261223",
+            "kst_time": "235900",
+            "local_trade_date": "20261223",
+            "volume": "13"
+          },
+          {
+            "kst_date": "20261222",
+            "kst_time": "235900",
+            "local_trade_date": "20261222",
+            "volume": "10"
+          }
+        ]
+      }
+    },
+    "error": "invalid_time"
+  },
+  {
+    "args": {
+      "data": {
+        "bars": []
+      }
+    },
+    "check": {
+      "days": []
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "bars": [
+          {
+            "kst_date": "20261222",
+            "kst_time": "235900",
+            "local_trade_date": "20261222",
+            "volume": "-100"
+          }
+        ]
+      }
+    },
+    "error": "invalid_number"
+  }
+]

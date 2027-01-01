@@ -1,0 +1,86 @@
+[
+  {
+    "args": {},
+    "check": {
+      "rows.0.high.dates": [
+        "20261223",
+        "20261224"
+      ],
+      "rows.0.low.value": 8300,
+      "rows.0.volume.value": 120000
+    }
+  },
+  {
+    "args": {
+      "days": 1
+    },
+    "check": {
+      "rows.0.low.value": 10200
+    }
+  },
+  {
+    "args": {
+      "days": 22
+    },
+    "check": {
+      "excluded.0.reason": "short_history"
+    }
+  },
+  {
+    "args": {
+      "data": {
+        "005930": {
+          "daily": [
+            {
+              "date": "20261224",
+              "close_price": "10500",
+              "high_price": "11000",
+              "low_price": "10200",
+              "accumulated_volume": "10000"
+            },
+            {
+              "date": "20261224",
+              "close_price": "10500",
+              "high_price": "11000",
+              "low_price": "10200",
+              "accumulated_volume": "10000"
+            }
+          ]
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "duplicate_date"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "http_429"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "http_429"
+    }
+  },
+  {
+    "args": {
+      "symbols": [
+        "005930"
+      ],
+      "data": {
+        "005930": {
+          "error": "opaque reply"
+        }
+      }
+    },
+    "check": {
+      "excluded.0.reason": "unavailable"
+    }
+  }
+]

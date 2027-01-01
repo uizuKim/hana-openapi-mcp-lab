@@ -1,0 +1,84 @@
+{
+  "tool": {
+    "name": "hana_option_pairs",
+    "description": "옵션 콜·풋 비교. 같은 상품·월물의 콜과 풋을 행사가로 짝지어 등가격 주변의 내재변동성과 미결제약정을 비교합니다. 한쪽만 있는 행사가도 남깁니다. 등가격이 불명확하거나 행사가가 중복되면 계산을 중단합니다. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "exchange": {
+          "type": "string",
+          "default": "KOSPI200_OPTION",
+          "description": "주간 상품군",
+          "enum": [
+            "KOSPI200_OPTION",
+            "KOSPI200_WEEKLY_OPTION"
+          ]
+        },
+        "month": {
+          "type": "integer",
+          "default": 1,
+          "description": "월물 순번. 1은 최근월",
+          "minimum": 1,
+          "maximum": 11
+        },
+        "radius": {
+          "type": "integer",
+          "default": 2,
+          "description": "등가격 상하 행사가 개수",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {
+    "chain": "/v1/domestic/derivatives/options/chain"
+  },
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

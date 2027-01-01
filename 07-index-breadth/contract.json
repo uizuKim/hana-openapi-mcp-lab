@@ -1,0 +1,80 @@
+{
+  "tool": {
+    "name": "hana_index_breadth",
+    "description": "지수와 종목 흐름 비교. 지수는 올랐지만 하락 종목 수가 상승 종목 수보다 많았던 시간대를 묶고, 두 종목 수의 차이가 가장 컸던 시점을 찾습니다. 상·하한가 종목 수를 중복 합산하지 않습니다. 관측 간격이 허용값을 넘으면 구간을 나눕니다. 조회 범위 밖의 시간은 판단하지 마세요. source가 sample이면 합성 자료라고 밝혀 주세요.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "industry_code": {
+          "type": "string",
+          "default": "001",
+          "description": "업종지수 코드"
+        },
+        "max_gap": {
+          "type": "integer",
+          "default": 60,
+          "description": "연속 구간으로 묶을 최대 시차(초)",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "row_limit": {
+          "type": "integer",
+          "default": 100,
+          "minimum": 2,
+          "maximum": 2000,
+          "description": "서버에서 받을 최대 행 수입니다. 조회한 범위 안에서만 계산합니다."
+        },
+        "data": {
+          "type": "object",
+          "description": "직접 재생할 자료를 넣습니다. 조회 옵션과 data를 모두 생략하면 합성 예시를 씁니다. 인증 정보는 넣지 마세요."
+        },
+        "live": {
+          "type": "boolean",
+          "default": false,
+          "description": "시세 조회를 요청합니다. --allow-live와 로컬 인증 정보가 필요하며 data와 함께 쓸 수 없습니다."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "paths": {
+    "breadth": "/v1/domestic/indices/advance-declines"
+  },
+  "errors": [
+    "invalid_argument",
+    "unknown_argument",
+    "out_of_range",
+    "invalid_text",
+    "array_size",
+    "invalid_data",
+    "missing_token",
+    "transport_error",
+    "missing_rows",
+    "cursor_cycle",
+    "page_limit",
+    "invalid_response",
+    "live_disabled_or_mixed",
+    "http_400",
+    "http_401",
+    "http_403",
+    "http_404",
+    "http_429",
+    "invalid_date",
+    "invalid_time",
+    "invalid_number",
+    "duplicate_date",
+    "no_frames",
+    "incomplete_session",
+    "inconsistent_symbol",
+    "empty_result",
+    "invalid_symbol",
+    "subscription_error",
+    "capture_limit",
+    "unavailable_client"
+  ]
+}

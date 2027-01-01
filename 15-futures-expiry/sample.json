@@ -1,0 +1,36 @@
+{
+  "symbols": [
+    {
+      "standard_symbol": "ESM7",
+      "symbol": "ESM27"
+    },
+    {
+      "standard_symbol": "ESH7",
+      "symbol": "ESH27"
+    },
+    {
+      "standard_symbol": "ESU7",
+      "symbol": "ESU27"
+    }
+  ],
+  "contracts": {
+    "ESM7": {
+      "date": "20261224",
+      "last_trading_date": "20270618",
+      "start_time_2": "080000",
+      "end_time_2": "070000",
+      "tick_value": "12.50",
+      "currency": "USD",
+      "remaining_days": "176"
+    },
+    "ESH7": {
+      "date": "20261224",
+      "last_trading_date": "20270319",
+      "start_time_2": "080000",
+      "end_time_2": "070000",
+      "tick_value": "12.50",
+      "currency": "USD",
+      "remaining_days": "85"
+    }
+  }
+}

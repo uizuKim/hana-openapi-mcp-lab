@@ -1,0 +1,52 @@
+{
+  "module": "hana_program_reversal",
+  "python_version": "3.11.2",
+  "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+  "os": "Linux x86_64",
+  "input_bytes": 4740110,
+  "rounds": 5,
+  "calls": 8,
+  "warmup": 20,
+  "python": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 434.01586,
+      "p95_ms": 686.66219
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 77.49935,
+      "p95_ms": 171.02099
+    },
+    "mcp": {
+      "n": 40,
+      "p50_ms": 269.36144,
+      "p95_ms": 476.04136
+    },
+    "rps": 3.5,
+    "peak_kib": 66580,
+    "cli_peak_kib": 61312,
+    "text_bytes": 48628
+  },
+  "rust": {
+    "cli": {
+      "n": 5,
+      "p50_ms": 233.43881,
+      "p95_ms": 293.1013
+    },
+    "start": {
+      "n": 5,
+      "p50_ms": 2.2086,
+      "p95_ms": 2.49331
+    },
+    "mcp": {
+      "n": 40,
+      "p50_ms": 125.64062,
+      "p95_ms": 206.7977
+    },
+    "rps": 7.6,
+    "peak_kib": 90456,
+    "cli_peak_kib": 85376,
+    "text_bytes": 48628
+  }
+}

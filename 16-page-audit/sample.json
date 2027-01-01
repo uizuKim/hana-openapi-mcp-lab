@@ -1,0 +1,78 @@
+{
+  "pages": [
+    {
+      "cursor": "",
+      "next_cursor": "a",
+      "candles": [
+        {
+          "date": "20261224",
+          "close_price": "10500",
+          "high_price": "11000",
+          "low_price": "10200",
+          "accumulated_volume": "10000"
+        },
+        {
+          "date": "20261223",
+          "close_price": "10400",
+          "high_price": "11000",
+          "low_price": "10100",
+          "accumulated_volume": "10001"
+        },
+        {
+          "date": "20261222",
+          "close_price": "10300",
+          "high_price": "10400",
+          "low_price": "10000",
+          "accumulated_volume": "10002"
+        }
+      ]
+    },
+    {
+      "cursor": "a",
+      "next_cursor": "b",
+      "candles": [
+        {
+          "date": "20261222",
+          "close_price": "10300",
+          "high_price": "10400",
+          "low_price": "10000",
+          "accumulated_volume": "10002"
+        },
+        {
+          "date": "20261221",
+          "close_price": "10100",
+          "high_price": "10300",
+          "low_price": "9900",
+          "accumulated_volume": "10003"
+        },
+        {
+          "date": "20261218",
+          "close_price": "10100",
+          "high_price": "10200",
+          "low_price": "9800",
+          "accumulated_volume": "10004"
+        }
+      ]
+    },
+    {
+      "cursor": "b",
+      "next_cursor": "a",
+      "candles": [
+        {
+          "date": "20261218",
+          "close_price": "9500",
+          "high_price": "10200",
+          "low_price": "9800",
+          "accumulated_volume": "10004"
+        },
+        {
+          "date": "20261217",
+          "close_price": "10000",
+          "high_price": "10100",
+          "low_price": "9700",
+          "accumulated_volume": "120000"
+        }
+      ]
+    }
+  ]
+}

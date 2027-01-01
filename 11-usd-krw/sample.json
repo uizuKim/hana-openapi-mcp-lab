@@ -1,0 +1,30 @@
+{
+  "AAPL": {
+    "local": {
+      "currency": "USD",
+      "session": "0",
+      "current_price": "101.20",
+      "change_rate": "1.2"
+    },
+    "krw": {
+      "converted_current_price": "138200",
+      "converted_current_price_change_rate": "-0.3",
+      "exchange_rate": "1365.6"
+    },
+    "market_code": "DN"
+  },
+  "NVDA": {
+    "local": {
+      "currency": "USD",
+      "session": "0",
+      "current_price": "101.20",
+      "change_rate": "-2.0"
+    },
+    "krw": {
+      "converted_current_price": "138200",
+      "converted_current_price_change_rate": "-3.3",
+      "exchange_rate": "1365.6"
+    },
+    "market_code": "DN"
+  }
+}
