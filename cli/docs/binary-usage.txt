@@ -1,0 +1,46 @@
+Trading OpenAPI CLI
+===================
+
+하나증권 트레이딩 Open API용 비공식 도구입니다. Windows에서는 명령 뒤에
+.exe가 붙습니다. Python이나 Rust를 추가로 설치할 필요가 없습니다.
+
+공식 배포 위치
+https://github.com/uizuKim/hana-openapi-mcp-lab/releases
+
+1. 배포 페이지의 태그를 열고 해당 버전의 cli/ 소스와 빌드 기록을 확인하세요.
+   Windows x64는 ZIP, Linux x64와 macOS는 tar.gz 파일을 받으세요.
+   Apple Silicon은 macos-arm64, Intel Mac은 macos-x86_64를 사용합니다.
+2. 배포 페이지의 SHA256SUMS와 압축 파일의 SHA-256을 대조하세요.
+   압축 파일 옆에 받은 SHA256SUMS는 압축 파일을 검사하는 용도입니다.
+   압축을 풀면 나오는 SHA256SUMS에는 내부 파일별 해시가 들어 있습니다.
+   파일 이름이나 해시가 일치하지 않으면 실행을 중단하세요.
+3. 새 폴더에 압축을 풀고 VERSIONS.json에서 세 도구의 버전을 확인하세요.
+   bin 폴더의 세 실행 파일을 함께 보관하세요.
+4. bin 폴더에서 아래 명령으로 실행을 확인하세요. 계좌 연결이나 주문 전송은 없습니다.
+
+   Windows PowerShell
+   .\trading-openapi-symbol.exe --help
+   .\trading-openapi-order-check.exe --help
+   .\trading-openapi-secure.exe --help
+
+   Linux / macOS
+   ./trading-openapi-symbol --help
+   ./trading-openapi-order-check --help
+   ./trading-openapi-secure --help
+
+종목 검색은 trading-openapi-symbol, 주문 입력 검사는 trading-openapi-order-check,
+인증과 시세 조회는 trading-openapi-secure를 사용합니다. 상주 엔진도 보안 CLI에
+포함됩니다. 실제 전송 권한을 부여하기 전에 미리보기로 입력을 확인하세요.
+앱 키, 토큰, 계좌 정보와 비밀번호를 다른 사람에게 전달하지 마세요.
+
+업데이트 전 기존 엔진을 종료하고 이전 버전을 별도로 보관하세요. 문제가 생기면
+새 엔진을 종료하고 이전 폴더의 세 실행 파일을 함께 복구하세요. 이전 요청을
+자동으로 다시 보내지 마세요. 접수 여부는 증권사 거래내역에서 확인하세요.
+
+실행 파일의 운영체제 서명과 Apple 공증을 제공하지 않습니다. 설치 정책에 따라
+차단되면 보안 설정을 해제하지 말고 관리자에게 확인하세요.
+
+개인의 본인 계좌 투자와 비상업적 연구만 허용합니다.
+상업적 이용과 유·무상 재배포를 금지합니다. 이용 조건은 LICENSE를 확인하세요.
+이전 MIT 사본의 고지는 LICENSE-MIT에 있습니다. 외부 라이브러리에는 각자의
+조건이 적용됩니다. 저작권과 라이선스 원문은 THIRD-PARTY-NOTICES.txt에서 확인하세요.

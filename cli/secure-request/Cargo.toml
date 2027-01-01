@@ -1,0 +1,60 @@
+[package]
+name = "trading-openapi-secure"
+version = "0.5.0"
+edition = "2021"
+rust-version = "1.91"
+description = "Hana Securities REST client, public quotes and on-demand fill notifications over local IPC."
+license-file = "LICENSE"
+repository = "https://github.com/uizuKim/hana-openapi-mcp-lab"
+homepage = "https://github.com/uizuKim/hana-openapi-mcp-lab/tree/main/cli/secure-request"
+readme = "PACKAGE.md"
+publish = false
+include = [
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/build.rs",
+    "/LICENSE",
+    "/LICENSE-MIT",
+    "/THIRD-PARTY-NOTICES.txt",
+    "/PACKAGE.md",
+    "/ENGINE.md",
+    "/rust/src/*.rs",
+    "/rust/src/engine/*.rs",
+    "/routes.json",
+    "/channels.json",
+    "/config.schema.json",
+    "/checks/signature.json",
+    "/example.json",
+    "/mixed.example.json",
+]
+
+[[bin]]
+name = "trading-openapi-secure"
+path = "rust/src/main.rs"
+
+[build-dependencies]
+time = "0.3.55"
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "net", "io-util", "time", "sync", "macros"] }
+crossterm = {version="0.29",default-features=false,features=["events","windows"]}
+unicode-width = "0.2"
+base64 = "0.22"
+form_urlencoded = "1"
+time = { version = "0.3.55", features = ["formatting", "parsing", "macros"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+ring = "0.17"
+rpassword = "7.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+libc = "0.2"
+zeroize = { version = "1", features = ["derive"] }
+ctrlc = "3.4"
+tungstenite = { version = "0.28", features = ["rustls-tls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Credentials", "Win32_Security_Authorization", "Win32_System_SystemInformation", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_Pipes"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"

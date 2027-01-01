@@ -1,0 +1,49 @@
+{
+  "guide": "https://developers.hanaw.com/apis/order-api-guide",
+  "policy": "https://developers.hanaw.com/guides/order-policy",
+  "openapi": "https://developers.hanaw.com/openapi.json",
+  "stock_tif": {
+    "KRX": {"LIMIT":["","IOC","FOK"],"MARKET":["","IOC","FOK"],"PRE_MARKET":[""],"AFTER_HOURS_CLOSE":[""]},
+    "NXT": {"LIMIT":["","GTP"],"MARKET":["IOC","FOK"],"AFTER_HOURS_CLOSE":[""]},
+    "SOR": {"LIMIT":["","IOC"],"MARKET":["","IOC"]}
+  },
+  "scheduled_tif": {
+    "KRX": {"LIMIT":[""],"MARKET":[""]},
+    "NXT": {"LIMIT":["","GTP"]}
+  },
+  "credit_nxt_tif": {"LIMIT":["","GTP"],"MARKET":["IOC","FOK"]},
+  "credit_side": {"11":"SELL","33":"SELL","55":"BUY","88":"SELL","01":"BUY","03":"BUY","05":"SELL"},
+  "os_price": ["LIMIT","LOC","LOO","AFTER_HOURS_LIMIT","DAY_LIMIT","STOP_LIMIT","SPLIT_TIME_LIMIT","SPLIT_QUANTITY_LIMIT"],
+  "os_no_price": ["MARKET","MOC","MOO","STOP","SPLIT_TIME_MARKET","SPLIT_QUANTITY_MARKET"],
+  "night": ["KOSPI200_FUTURE","MINI_KOSPI200_FUTURE","KOSDAQ150_FUTURE","KOSPI200_OPTION","MINI_KOSPI200_OPTION","KOSDAQ150_OPTION","USD_FUTURE","KTB3_FUTURE","KTB10_FUTURE"],
+  "limit_only": ["STOCK_OPTION","PORK_FUTURE","SPREAD"],
+  "ticks": {
+    "STOCK": [[0,"1"],[2000,"5"],[5000,"10"],[20000,"50"],[50000,"100"],[200000,"500"],[500000,"1000"]],
+    "ETF": [[0,"1"],[2000,"5"]],
+    "ELW": [[0,"5"]],
+    "KOSPI200_FUTURE": [[0,"0.05"]],
+    "KOSPI200_OPTION": [[0,"0.01"],[10,"0.05"]],
+    "MINI_KOSPI200_FUTURE": [[0,"0.02"]],
+    "MINI_KOSPI200_OPTION": [[0,"0.01"],[3,"0.02"],[10,"0.05"]],
+    "KOSDAQ150_FUTURE": [[0,"0.1"]],
+    "KOSDAQ150_OPTION": [[0,"0.1"],[50,"0.5"]],
+    "STOCK_OPTION": [[0,"10"],[1000,"20"],[2000,"50"],[5000,"100"],[10000,"200"]],
+    "KTB3_FUTURE": [[0,"0.01"]],
+    "GOLD_FUTURE": [[0,"10"]],
+    "PORK_FUTURE": [[0,"5"]],
+    "ETN": [[0,"1"],[2000,"5"]],
+    "ETF_FUTURE": [[0,"1"],[2000,"5"]],
+    "STOCK_FUTURE": [[0,"1"],[2000,"5"],[5000,"10"],[20000,"50"],[50000,"100"],[200000,"500"],[500000,"1000"]],
+    "VOLATILITY_FUTURE": [[0,"0.05"]],
+    "KOSDAQ_GLOBAL_FUTURE": [[0,"0.1"]],
+    "USD_FUTURE": [[0,"0.1"]],
+    "USD_OPTION": [[0,"0.1"]],
+    "JPY_FUTURE": [[0,"0.1"]],
+    "EUR_FUTURE": [[0,"0.1"]],
+    "CNY_FUTURE": [[0,"0.01"]],
+    "KTB5_FUTURE": [[0,"0.01"]],
+    "KTB10_FUTURE": [[0,"0.01"]],
+    "KTB30_FUTURE": [[0,"0.02"]]
+  },
+  "instrument": {"kr-stock":["STOCK","ETF","ETN","ELW"],"kr-derivative":["CNY_FUTURE","ETF_FUTURE","EUR_FUTURE","GOLD_FUTURE","JPY_FUTURE","KOSDAQ150_FUTURE","KOSDAQ150_OPTION","KOSDAQ_GLOBAL_FUTURE","KOSPI200_FUTURE","KOSPI200_OPTION","KTB10_FUTURE","KTB30_FUTURE","KTB3_FUTURE","KTB5_FUTURE","MINI_KOSPI200_FUTURE","MINI_KOSPI200_OPTION","PORK_FUTURE","SECTOR_FUTURE","SPREAD","STOCK_FUTURE","STOCK_OPTION","USD_FUTURE","USD_OPTION","VOLATILITY_FUTURE"]}
+}

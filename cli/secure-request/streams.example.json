@@ -1,0 +1,6 @@
+[
+  {"channel":"domestic.stocks.trades.krx","symbols":["005930","000660"]},
+  {"channel":"domestic.stocks.orderbook.krx","symbols":["005930"]},
+  {"channel":"domestic.indices.trades","industry_codes":["001"]},
+  {"channel":"domestic.markets.program-trades","markets":["KOSPI"]}
+]

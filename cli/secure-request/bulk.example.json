@@ -1,0 +1,12 @@
+[
+  {
+    "id": "quote-1",
+    "url": "/v1/domestic/stocks/quotes/full",
+    "body": {"symbol":"005930","exchange":"KRX"}
+  },
+  {
+    "id": "quote-2",
+    "url": "https://openapi.hanaw.com:18443/v1/domestic/stocks/quotes/full",
+    "body": {"symbol":"000660","exchange":"KRX"}
+  }
+]

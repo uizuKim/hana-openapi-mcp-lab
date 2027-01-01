@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=84.1.0,<85"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trading-openapi-secure"
+version = "0.5.0"
+description = "Manage Hana Securities REST requests and subscribe to public market data."
+requires-python = ">=3.10"
+readme = "PACKAGE.md"
+license = "LicenseRef-Trading-OpenAPI-CLI-NonCommercial-NoRedistribution-2.0"
+license-files = ["LICENSE", "LICENSE-MIT", "THIRD-PARTY-NOTICES.txt"]
+classifiers = ["Private :: Do Not Upload"]
+dynamic = ["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/uizuKim/hana-openapi-mcp-lab/tree/main/cli/secure-request"
+Repository = "https://github.com/uizuKim/hana-openapi-mcp-lab"
+Issues = "https://github.com/uizuKim/hana-openapi-mcp-lab/issues"
+
+[project.scripts]
+trading-openapi-secure = "trading_openapi_secure.__main__:main"
+
+[tool.setuptools]
+packages = ["trading_openapi_secure", "trading_openapi_secure.python"]
+package-dir = { trading_openapi_secure = "." }
+include-package-data = false
+
+[tool.setuptools.package-data]
+trading_openapi_secure = ["routes.json", "channels.json","config.schema.json"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["python/requirements.txt"] }

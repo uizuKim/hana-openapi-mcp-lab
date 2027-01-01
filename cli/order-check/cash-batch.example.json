@@ -1,0 +1,38 @@
+[
+  {
+    "id": "first",
+    "url": "/v1/domestic/stocks/orders/create",
+    "body": {
+      "symbol": "KR7005930003",
+      "side": "BUY",
+      "order_type": "LIMIT",
+      "exchange": "KRX",
+      "quantity": 2,
+      "price": 70000
+    }
+  },
+  {
+    "id": "over",
+    "url": "/v1/domestic/stocks/orders/create",
+    "body": {
+      "symbol": "KR7005930003",
+      "side": "BUY",
+      "order_type": "LIMIT",
+      "exchange": "KRX",
+      "quantity": 4,
+      "price": 70000
+    }
+  },
+  {
+    "id": "exact",
+    "url": "/v1/domestic/stocks/orders/create",
+    "body": {
+      "symbol": "KR7005930003",
+      "side": "BUY",
+      "order_type": "LIMIT",
+      "exchange": "KRX",
+      "quantity": 3,
+      "price": 70000
+    }
+  }
+]

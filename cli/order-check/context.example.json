@@ -1,0 +1,6 @@
+[
+  {"instrument": "STOCK", "as_of_time": "100000"},
+  {"tick_size": 0.0001},
+  {"instrument": "KOSPI200_FUTURE", "original": {"order_id": "80001", "order_type": "LIMIT", "time_in_force": "FAS", "filled_quantity": 0, "remaining_quantity": 3}},
+  {"original": {"order_id": "80002", "symbol": "ESH27", "remaining_quantity": 3}}
+]

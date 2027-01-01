@@ -1,0 +1,10 @@
+{
+  "source": "https://developers.hanaw.com/apis/rest-api-guide#서명-예시",
+  "example_key": "example-app-secret",
+  "path": "/v1/domestic/stocks/orders/create",
+  "timestamp": "1757836800000",
+  "nonce": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "body": "{\"symbol\":\"KR7000000000\",\"side\":\"BUY\",\"order_type\":\"LIMIT\",\"quantity\":10,\"price\":71500,\"exchange\":\"KRX\"}",
+  "sha256": "cfd8ed2a863c234a039a1eada147a3ee350a10141c95e5256bdf2fe0d3518c96",
+  "signature": "2xRzTg2sIt34Vzxmrj9oO/h743E955vul+Wzfg00LKA="
+}

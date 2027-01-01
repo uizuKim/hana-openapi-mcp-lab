@@ -1,0 +1,68 @@
+{
+  "tool": "trading-openapi-symbol",
+  "storage_id": "hana-symbol",
+  "title": "종목 검색",
+  "tabs": [
+    {
+      "label": "검색 조건",
+      "rows": [
+        {
+          "id": "asset",
+          "label": "자산군",
+          "hint": "검색과 미리보기에 적용합니다. 한 번만 바꾸려면 --asset을 지정하세요.",
+          "choices": [["all","전체"],["kr-stock","국내주식"],["global-stock","해외주식"],["kr-etf","국내 ETF"],["kr-index","국내 지수"],["kr-future","국내선물"],["kr-option","국내옵션"],["global-future","해외선물"],["fx","환율"],["indicator","지표"]],
+          "commands": ["search","preview"],
+          "option": "--asset"
+        },
+        {
+          "id": "market",
+          "label": "시장",
+          "hint": "자산군과 시장 조건을 모두 만족하는 종목만 찾습니다. 시장은 마스터의 거래소 코드를 씁니다.",
+          "choices": [["all","전체"],["KRX","KRX"],["NXT","NXT"],["NS","NS 나스닥"],["YS","YS 뉴욕"],["AS","AS 아멕스"],["HS","HS 홍콩"],["SS","SS 상해A"],["ZS","ZS 심천A"],["HN","HN 하노이"],["HX","HX 호치민"],["TS","TS 도쿄"],["KOSPI","KOSPI"],["KOSDAQ","KOSDAQ"],["CME","CME"],["CBOT","CBOT"],["CBOE","CBOE"],["COMEX","COMEX"],["NYMEX","NYMEX"],["FX","FX"],["INDICATOR","INDICATOR"]],
+          "commands": ["search","preview"],
+          "option": "--market"
+        },
+        {
+          "id": "limit",
+          "label": "검색 결과 수",
+          "hint": "search에서 표시할 최대 건수입니다. 미리보기는 최대 네 종목을 보여줍니다.",
+          "choices": [["4","4"],["1","1"],["5","5"],["8","8"],["10","10"],["20","20"],["50","50"],["100","100"]],
+          "commands": ["search"],
+          "option": "--limit"
+        },
+        {
+          "id": "exact",
+          "label": "검색 방식",
+          "hint": "정확히 일치는 입력한 이름이나 코드와 같은 종목만 찾습니다. 미리보기에서는 유사 검색을 유지합니다.",
+          "choices": [["off","유사 검색"],["on","정확히 일치"]],
+          "commands": ["search"],
+          "option": "--exact",
+          "mode": "flag"
+        }
+      ]
+    },
+    {
+      "label": "마스터·출력",
+      "rows": [
+        {
+          "id": "offline",
+          "label": "오프라인 검색",
+          "hint": "저장된 마스터만 읽습니다. update는 기존 24시간 갱신 기준을 지킵니다.",
+          "choices": [["off","끄기"],["on","켜기"]],
+          "commands": ["search","preview"],
+          "option": "--offline",
+          "mode": "flag"
+        },
+        {
+          "id": "output",
+          "label": "출력 형식",
+          "hint": "검색, 상태 확인과 마스터 갱신 결과에 적용합니다. 대화형 미리보기는 유지합니다.",
+          "choices": [["text","일반 텍스트"],["json","JSON"]],
+          "commands": ["search","update","status"],
+          "option": "--json",
+          "mode": "flag"
+        }
+      ]
+    }
+  ]
+}

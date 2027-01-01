@@ -1,0 +1,47 @@
+[package]
+name = "trading-openapi-order-check"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.91"
+description = "Order validation and read-only preflight checks for the Hana Securities API."
+license-file = "LICENSE"
+repository = "https://github.com/uizuKim/hana-openapi-mcp-lab"
+homepage = "https://github.com/uizuKim/hana-openapi-mcp-lab/tree/main/cli/order-check"
+readme = "PACKAGE.md"
+publish = false
+include = [
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/build.rs",
+    "/LICENSE",
+    "/LICENSE-MIT",
+    "/THIRD-PARTY-NOTICES.txt",
+    "/PACKAGE.md",
+    "/rust/src/*.rs",
+    "/catalog.json",
+    "/policy.json",
+    "/preflight.json",
+    "/messages.json",
+    "/config.schema.json",
+]
+
+[[bin]]
+name = "trading-openapi-order-check"
+path = "rust/src/main.rs"
+
+[build-dependencies]
+time = "0.3.55"
+
+[dependencies]
+rusqlite = { version = "0.41.0", features = ["bundled", "fallible_uint"] }
+time = { version = "0.3.55", features = ["formatting", "parsing", "macros"] }
+serde = {version="1", features=["derive"]}
+crossterm = {version="0.29",default-features=false,features=["events","windows"]}
+unicode-width = "0.2"
+serde_json = { version = "1", features = ["raw_value", "arbitrary_precision"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Threading"] }

@@ -1,0 +1,302 @@
+name: CLI release from public source
+
+on:
+  push:
+    tags: ['cli-v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-cli-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RUSTUP_TOOLCHAIN: 1.91.1
+  CARGO_TARGET_DIR: ${{ github.workspace }}/target
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+
+defaults:
+  run:
+    shell: bash
+    working-directory: cli
+
+jobs:
+  plan:
+    if: github.repository == 'uizuKim/hana-openapi-mcp-lab' && github.repository_id == '1515000541' && !github.event.repository.private && github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify the tag, public sources, tests and build recipe
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = tag
+          git merge-base --is-ancestor HEAD origin/main
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -B tools/check_public_release.py "$GITHUB_REF_NAME"
+          python -B tools/test_cli_release.py
+          python -B tools/test_cli_bundle.py
+          python -B tools/test_cli_npm.py
+          python -B tools/test_cli_wheel.py
+          python -B tools/test_cli_installers.py
+          python -B secure-request/checks/check_cli_lists.py
+      - name: Compare dependencies with OSV and PyPI advisories
+        run: |
+          set -euo pipefail
+          python -m pip install --dry-run --ignore-installed --only-binary=:all: \
+            --report "$RUNNER_TEMP/cli-dependencies.json" \
+            'setuptools>=84.1.0,<85' 'apsw>=3.54.0.0,<4' 'keyring>=25.7,<26' \
+            'websockets>=16,<17' 'build==1.6.1' 'twine==7.0.0' 'auditwheel==6.8.2'
+          python tools/check_cli_advisories.py "$RUNNER_TEMP/cli-advisories" \
+            --fetch "$RUNNER_TEMP/cli-dependencies.json"
+      - name: Check the current broker specification and eight rejected variations
+        run: |
+          set -euo pipefail
+          spec="$RUNNER_TEMP/hana-openapi.json"
+          curl --fail --silent --show-error --retry 2 --retry-all-errors \
+            --connect-timeout 10 --max-time 45 --max-filesize 16777216 \
+            --user-agent 'Trading-OpenAPI-CLI-Release/1.0' \
+            --header 'Accept: application/json' \
+            https://developers.hanaw.com/openapi.json --output "$spec"
+          sha256sum "$spec"
+          python secure-request/tools/routes.py "$spec"
+          python order-check/checks/catalog.py "$spec"
+          python tools/test_cli_contracts.py "$spec"
+
+  packages:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Prepare Python and Rust tools
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+          python -m pip install --only-binary=:all: 'build==1.6.1' 'twine==7.0.0' 'apsw>=3.54.0.0,<4' \
+            -r secure-request/python/requirements.txt
+      - name: Build and install nine internal packages without uploading them
+        run: |
+          set -euo pipefail
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export SOURCE_DATE_EPOCH
+          for folder in symbol-search order-check secure-request; do
+            cli=$(python -c 'import sys,tomllib; print(tomllib.load(open(sys.argv[1], "rb"))["package"]["name"])' "$folder/Cargo.toml")
+            version=$(python -c 'import sys,tomllib; print(tomllib.load(open(sys.argv[1], "rb"))["package"]["version"])' "$folder/Cargo.toml")
+            python "$folder/checks/run.py"
+            python -m build --outdir "$RUNNER_TEMP/$cli" "$folder"
+            python -m twine check --strict "$RUNNER_TEMP/$cli"/*
+            cargo package --locked --no-verify --manifest-path "$folder/Cargo.toml"
+            python tools/cli_release.py check "$cli" --dist "$RUNNER_TEMP/$cli" \
+              --crate "$CARGO_TARGET_DIR/package/$cli-$version.crate"
+          done
+      - name: Check shared profiles and mock-only helper boundaries
+        run: |
+          set -euo pipefail
+          python tools/check_settings.py --rust-dir "$CARGO_TARGET_DIR/release"
+          python tools/check_cli_isolation.py --rust-dir "$CARGO_TARGET_DIR/release" --mock-helpers
+
+  native:
+    needs: plan
+    name: Native ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2025, target: windows-x86_64 }
+          - { os: ubuntu-24.04, target: linux-x86_64 }
+          - { os: macos-latest, target: macos-arm64 }
+          - { os: macos-15-intel, target: macos-x86_64 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Build, unpack and test the three executables
+        env:
+          PLATFORM: ${{ matrix.target }}
+          MACOSX_DEPLOYMENT_TARGET: '15.0'
+        run: |
+          set -euo pipefail
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export SOURCE_DATE_EPOCH
+          python tools/cli_bundle.py "$PLATFORM" --report dist/native/cli-cases.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-${{ matrix.target }}
+          path: cli/dist/native/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  assemble:
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    needs: [packages, native]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: native-*
+          path: cli/dist/incoming
+          digest-mismatch: error
+      - name: Verify all four archives against their reports
+        run: python tools/cli_bundle.py assemble --output dist/handoff
+      - name: Package the verified binaries for npm, pnpm and pip
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          python -B tools/cli_installers.py build "$RELEASE_TAG" --input dist/handoff --output dist/release
+          python -m pip install --only-binary=:all: 'twine==7.0.0' 'auditwheel==6.8.2'
+          python -m twine check --strict dist/release/*.whl
+          auditwheel show dist/release/*manylinux*.whl 2>&1 | tee "$RUNNER_TEMP/abi.txt"
+          grep -F 'platform tag: "manylinux_2_39_x86_64"' "$RUNNER_TEMP/abi.txt"
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cli/dist/release/
+          if-no-files-found: error
+          retention-days: 7
+
+  install:
+    needs: assemble
+    name: Install ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2025, target: windows-x86_64 }
+          - { os: ubuntu-24.04, target: linux-x86_64 }
+          - { os: macos-latest, target: macos-arm64 }
+          - { os: macos-15-intel, target: macos-x86_64 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.assemble.outputs.artifact }}
+          merge-multiple: true
+          path: cli/dist/release
+          digest-mismatch: error
+      - name: Install the three commands from each local package and test the engine
+        env:
+          PLATFORM: ${{ matrix.target }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          pm="$RUNNER_TEMP/install-tools"
+          npm install --prefix "$pm" --ignore-scripts --no-audit --no-fund npm@12.2.3 pnpm@11.25.0
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export SOURCE_DATE_EPOCH
+          python -B tools/check_installers.py "$RELEASE_TAG" --target "$PLATFORM" --input dist/release \
+            --npm-cli "$pm/node_modules/npm/bin/npm-cli.js" --pnpm-cli "$pm/node_modules/pnpm/bin/pnpm.mjs"
+
+  provenance:
+    needs: [assemble, install]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.assemble.outputs.artifact }}
+          merge-multiple: true
+          path: sealed
+          digest-mismatch: error
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: sealed/*
+          create-storage-record: false
+
+  draft:
+    needs: [assemble, provenance]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      attestations: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.assemble.outputs.artifact }}
+          merge-multiple: true
+          path: sealed
+          digest-mismatch: error
+      - name: Check provenance before creating a draft for manual review
+        working-directory: sealed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          tag="$GITHUB_REF_NAME"
+          test "$repo" = uizuKim/hana-openapi-mcp-lab
+          test "$(gh api "repos/$repo/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          version="${tag#cli-v}"
+          wheel="trading_openapi_cli-$version-py3-none"
+          files=("trading-openapi-cli-$version.tgz"
+                 trading-openapi-cli-linux-x86_64.tar.gz trading-openapi-cli-macos-arm64.tar.gz
+                 trading-openapi-cli-macos-x86_64.tar.gz trading-openapi-cli-windows-x86_64.zip
+                 "$wheel-macosx_15_0_arm64.whl" "$wheel-macosx_15_0_x86_64.whl"
+                 "$wheel-manylinux_2_39_x86_64.whl" "$wheel-win_amd64.whl")
+          test "$(find . -mindepth 1 | wc -l)" -eq 10
+          sha256sum "${files[@]}" | cmp - SHA256SUMS
+          files+=(SHA256SUMS)
+          for file in "${files[@]}"; do
+            test -f "$file" && test ! -L "$file" || exit 1
+            gh attestation verify "$file" --repo "$repo" --source-ref "$GITHUB_REF" \
+              --source-digest "$GITHUB_SHA" --signer-workflow "$repo/.github/workflows/cli-release.yml"
+          done
+          # A re-run must never replace an existing release or draft.
+          tags=$(gh api --paginate "repos/$repo/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq "$tag" <<< "$tags"; then echo 'Release or draft already exists'; exit 1; fi
+          gh release create "$tag" --repo "$repo" --verify-tag --draft --title "Trading OpenAPI CLI $tag" \
+            --notes "정식 소스와 설치·검증 안내 https://github.com/$repo/tree/$tag/cli · 빌드 $GITHUB_SHA" \
+            "${files[@]}"
+          rid=$(gh api "repos/$repo/releases?per_page=100" --jq ".[] | select(.tag_name==\"$tag\" and .draft==true) | .id")
+          [[ "$rid" =~ ^[0-9]+$ ]]
+          gh api "repos/$repo/releases/$rid/assets" --jq '.[] | [.name,.digest] | @tsv' | sort > ../uploaded
+          for file in "${files[@]}"; do
+            printf '%s\tsha256:%s\n' "$file" "$(sha256sum "$file" | cut -d' ' -f1)"
+          done | sort | cmp - ../uploaded
+          echo "검토 대기 중인 초안 https://github.com/$repo/releases" >> "$GITHUB_STEP_SUMMARY"

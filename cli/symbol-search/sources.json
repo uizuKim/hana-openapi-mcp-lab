@@ -1,0 +1,18 @@
+{
+  "kr-stock": ["stkcode", "nxtcode"],
+  "kr-etf": ["etfcode"],
+  "kr-index": ["kspicode", "ksdicode", "krxicode"],
+  "kr-future": [
+    "futcode", "exfutcode", "exk150futcode", "kfutcode", "erxfutcode", "vfutcode",
+    "xfutcode", "zfutcode", "cfutcode", "exusdfutcode"
+  ],
+  "kr-option": [
+    "optcode", "exoptcode", "koptcode", "exkmnoptcode", "k150optcode", "exk150optcode",
+    "woptcode", "exwoptcode", "wmoptcode", "exwmoptcode", "kqwoptcode", "exkqwoptcode",
+    "kqwmoptcode", "exkqwmoptcode", "zoptcode"
+  ],
+  "global-stock": ["ovrsstkcode"],
+  "market": ["ovrsstkmrktcode"],
+  "global-future": ["ovrsfutcode"],
+  "indicator": ["edailycode"]
+}

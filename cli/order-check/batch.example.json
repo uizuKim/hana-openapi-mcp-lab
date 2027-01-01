@@ -1,0 +1,22 @@
+[
+  {
+    "id": "nxt",
+    "url": "/v1/domestic/stocks/orders/create",
+    "body": {"symbol": "005930", "side": "BUY", "order_type": "MARKET", "exchange": "NXT", "quantity": 0, "price": 70000}
+  },
+  {
+    "id": "us",
+    "url": "/v1/overseas/stocks/orders/create",
+    "body": {"symbol": "DEMO", "side": "BUY", "order_type": "LIMIT", "market": "US", "quantity": 1, "price": 0.1234}
+  },
+  {
+    "id": "replace",
+    "url": "/v1/domestic/derivatives/orders/80001/replace",
+    "body": {"order_type": "LIMIT", "replace_type": "PARTIAL", "quantity": 2, "price": 360.05}
+  },
+  {
+    "id": "cancel",
+    "url": "/v1/overseas/derivatives/orders/80002/cancel",
+    "body": {"symbol": "ESH27", "quantity": 2}
+  }
+]

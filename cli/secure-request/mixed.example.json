@@ -1,0 +1,22 @@
+[
+  {
+    "id": "kr-stock",
+    "url": "/v1/domestic/stocks/quotes/full",
+    "body": {"symbol":"005930","exchange":"KRX"}
+  },
+  {
+    "id": "us-stock",
+    "url": "/v1/overseas/stocks/quotes",
+    "body": {"symbol":"NVDA","market_code":"NS"}
+  },
+  {
+    "id": "kr-future",
+    "url": "/v1/domestic/derivatives/quotes",
+    "body": {"symbol":"A0173000","exchange":"KOSPI200_FUTURES"}
+  },
+  {
+    "id": "us-future",
+    "url": "/v1/overseas/derivatives/quotes",
+    "body": {"symbol":"ESH7","exchange":"FUTURES"}
+  }
+]

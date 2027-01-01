@@ -1,0 +1,53 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python_version": "3.11.2",
+  "rustc": "1.91.1",
+  "warmup": 3,
+  "runs": 31,
+  "python": {
+    "cli": {
+      "p50_ms": 68.3977,
+      "p95_ms": 85.4812
+    },
+    "preview_prefix": {
+      "p50_ms": 0.513,
+      "p95_ms": 0.6719
+    },
+    "preview_initials": {
+      "p50_ms": 0.4415,
+      "p95_ms": 0.5213
+    },
+    "preview_typo": {
+      "p50_ms": 5.9764,
+      "p95_ms": 6.4946
+    },
+    "preview_ticker": {
+      "p50_ms": 0.4213,
+      "p95_ms": 0.5143
+    }
+  },
+  "rust": {
+    "cli": {
+      "p50_ms": 2.824,
+      "p95_ms": 3.2723
+    },
+    "preview_prefix": {
+      "p50_ms": 0.3681,
+      "p95_ms": 0.4538
+    },
+    "preview_initials": {
+      "p50_ms": 0.3089,
+      "p95_ms": 0.3321
+    },
+    "preview_typo": {
+      "p50_ms": 2.7581,
+      "p95_ms": 3.2805
+    },
+    "preview_ticker": {
+      "p50_ms": 0.3858,
+      "p95_ms": 0.5982
+    }
+  },
+  "records": 60284
+}

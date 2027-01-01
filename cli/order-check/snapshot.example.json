@@ -1,0 +1,94 @@
+{
+  "as_of_date": "20261229",
+  "as_of_time": "101500",
+  "symbols": [
+    {"asset":"kr-stock","order_symbol":"KR7005930003","quote_symbol":"005930","venues":["KRX","NXT"]}
+  ],
+  "responses": [
+    {
+      "url": "/v1/domestic/stocks/quotes/full",
+      "body": {
+        "exchange": "KRX",
+        "symbol": "005930"
+      },
+      "data": {
+        "code": "MC0000",
+        "quote": {
+          "symbol": "005930",
+          "date": "20261229",
+          "time": "101450",
+          "listing_status_name": "정상",
+          "upper_limit_price": "91000",
+          "lower_limit_price": "49000"
+        }
+      }
+    },
+    {
+      "url": "/v1/domestic/stocks/symbols/market-designations",
+      "body": {
+        "reason": "28",
+        "exchange": "KRX",
+        "market": "ALL",
+        "industry_code": "999"
+      },
+      "data": {
+        "code": "MC0000",
+        "symbols": [],
+        "next_cursor": ""
+      }
+    },
+    {
+      "url": "/v1/domestic/stocks/buyable",
+      "body": {
+        "symbol": "KR7005930003",
+        "order_type": "LIMIT",
+        "price": 70000
+      },
+      "data": {
+        "code": "XA1020",
+        "buyable": {
+          "quantity": 10,
+          "min_amount": 350000,
+          "min_quantity": 5
+        }
+      }
+    },
+    {
+      "url": "/v1/domestic/stocks/balance",
+      "body": {
+        "exchange": "KRX"
+      },
+      "data": {
+        "code": "XA1020",
+        "balance": {
+          "orderable_amount": 350000
+        }
+      }
+    },
+    {
+      "url": "/v1/domestic/stocks/symbols/market-designations",
+      "body": {"reason":"1","exchange":"KRX","market":"ALL","industry_code":"999"},
+      "data": {"code":"MC0000","symbols":[],"next_cursor":""}
+    },
+    {
+      "url": "/v1/domestic/stocks/symbols/market-designations",
+      "body": {"reason":"2","exchange":"KRX","market":"ALL","industry_code":"999"},
+      "data": {"code":"MC0000","symbols":[],"next_cursor":""}
+    },
+    {
+      "url": "/v1/domestic/stocks/symbols/market-designations",
+      "body": {"reason":"4","exchange":"KRX","market":"ALL","industry_code":"999"},
+      "data": {"code":"MC0000","symbols":[],"next_cursor":""}
+    },
+    {
+      "url": "/v1/domestic/stocks/symbols/market-designations",
+      "body": {"reason":"5","exchange":"KRX","market":"ALL","industry_code":"999"},
+      "data": {"code":"MC0000","symbols":[],"next_cursor":""}
+    },
+    {
+      "url": "/v1/domestic/stocks/symbols/market-designations",
+      "body": {"reason":"29","exchange":"KRX","market":"ALL","industry_code":"999"},
+      "data": {"code":"MC0000","symbols":[],"next_cursor":""}
+    }
+  ]
+}

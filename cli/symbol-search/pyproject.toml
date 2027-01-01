@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=84.1.0,<85"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trading-openapi-symbol"
+version = "0.3.0"
+description = "Search Hana Securities instrument masters and preview the closest matches."
+requires-python = ">=3.10"
+readme = "PACKAGE.md"
+license = "LicenseRef-Trading-OpenAPI-CLI-NonCommercial-NoRedistribution-2.0"
+license-files = ["LICENSE", "LICENSE-MIT", "THIRD-PARTY-NOTICES.txt"]
+classifiers = ["Private :: Do Not Upload"]
+dependencies = ["apsw>=3.54.0.0,<4"]
+
+[project.urls]
+Homepage = "https://github.com/uizuKim/hana-openapi-mcp-lab/tree/main/cli/symbol-search"
+Repository = "https://github.com/uizuKim/hana-openapi-mcp-lab"
+Issues = "https://github.com/uizuKim/hana-openapi-mcp-lab/issues"
+
+[project.scripts]
+trading-openapi-symbol = "trading_openapi_symbol.__main__:main"
+
+[tool.setuptools]
+packages = ["trading_openapi_symbol", "trading_openapi_symbol.python"]
+package-dir = { trading_openapi_symbol = "." }
+include-package-data = false
+
+[tool.setuptools.package-data]
+trading_openapi_symbol = ["sources.json", "aliases.json", "candidates.sql", "fragments.sql", "schema.sql", "config.schema.json"]

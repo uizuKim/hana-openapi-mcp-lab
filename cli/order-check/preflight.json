@@ -1,0 +1,123 @@
+{
+  "master_assets": {
+    "kr-stock": ["KS",6],
+    "kr-etf": ["KS",6],
+    "kr-future": ["KD",8],
+    "kr-option": ["KD",8],
+    "global-future": ["OD",0]
+  },
+  "stock_classes": {
+    "KR7": "STOCK", "KR8": "STOCK", "KRG": "ETN", "KRA": "ELW"
+  },
+  "orders": {
+    "/v1/domestic/stocks/orders/create": "KS",
+    "/v1/overseas/stocks/orders/create": "OS",
+    "/v1/domestic/derivatives/orders/create": "KD",
+    "/v1/overseas/derivatives/orders/create": "OD",
+    "/v1/domestic/stocks/credit-orders/create": "KS",
+    "/v1/domestic/derivatives/night-orders/create": "KD"
+  },
+  "reads": {
+    "/v1/domestic/stocks/quotes/full": {"product":"010","code":"MC0000","source":"https://developers.hanaw.com/apis/domestic-stock/quotes/get-quote-full"},
+    "/v1/domestic/stocks/balance": {"product":"010","code":"XA1020","source":"https://developers.hanaw.com/apis/domestic-stock/accounts/get-balance"},
+    "/v1/domestic/stocks/buyable": {"product":"010","code":"XA1020","source":"https://developers.hanaw.com/apis/domestic-stock/accounts/get-buyable"},
+    "/v1/domestic/stocks/sellable": {"product":"010","code":"XA1020","source":"https://developers.hanaw.com/apis/domestic-stock/accounts/get-sellable"},
+    "/v1/domestic/stocks/credit-buyable": {"product":"010","code":"XA1020","source":"https://developers.hanaw.com/apis/domestic-stock/accounts/get-credit-buyable"},
+    "/v1/domestic/stocks/symbols/market-designations": {"product":"010","code":"MC0000","source":"https://developers.hanaw.com/apis/domestic-stock/screening/get-symbol-market-designations"},
+    "/v1/overseas/stocks/quotes": {"product":"010","code":"MC0000","source":"https://developers.hanaw.com/apis/overseas-stock/quotes/get-quote"},
+    "/v1/overseas/stocks/buyable": {"product":"010","code":"XA1020","source":"https://developers.hanaw.com/apis/overseas-stock/accounts/get-buyable"},
+    "/v1/overseas/stocks/sellable": {"product":"010","code":"XA1020","source":"https://developers.hanaw.com/apis/overseas-stock/accounts/get-sellable"},
+    "/v1/domestic/derivatives/quotes/full": {"product":"210","code":"MC0000","source":"https://developers.hanaw.com/apis/domestic-derivatives/quotes/get-quote-full"},
+    "/v1/domestic/derivatives/balance": {"product":"210","code":"XA1020","source":"https://developers.hanaw.com/apis/domestic-derivatives/accounts/get-balance"},
+    "/v1/domestic/derivatives/buyable": {"product":"210","code":"XA1020","source":"https://developers.hanaw.com/apis/domestic-derivatives/accounts/get-buyable"},
+    "/v1/domestic/derivatives/sellable": {"product":"210","code":"XA1020","source":"https://developers.hanaw.com/apis/domestic-derivatives/accounts/get-sellable"},
+    "/v1/domestic/derivatives/buyable-with-fee": {"product":"210","code":"XA1020","source":"https://developers.hanaw.com/apis/domestic-derivatives/accounts/get-buyable-with-fee"},
+    "/v1/domestic/derivatives/sellable-with-fee": {"product":"210","code":"XA1020","source":"https://developers.hanaw.com/apis/domestic-derivatives/accounts/get-sellable-with-fee"},
+    "/v1/overseas/derivatives/quotes": {"product":"220","code":"MC0000","source":"https://developers.hanaw.com/apis/overseas-derivatives/quotes/get-quote"},
+    "/v1/overseas/derivatives/buyable": {"product":"220","code":"XA1020","source":"https://developers.hanaw.com/apis/overseas-derivatives/accounts/get-buyable"},
+    "/v1/overseas/derivatives/sellable": {"product":"220","code":"XA1020","source":"https://developers.hanaw.com/apis/overseas-derivatives/accounts/get-sellable"}
+  },
+  "stock_windows": {
+    "KRX": [["083000","084000","장전 시간외 종가",["PRE_MARKET"]],["083000","090000","시가 동시호가",["LIMIT","MARKET"]],["090000","152000","정규장 접속매매",["LIMIT","MARKET"]],["152000","153000","종가 동시호가",["LIMIT","MARKET"]],["154000","160000","장후 시간외 종가",["AFTER_HOURS_CLOSE"]],["160000","200000","애프터마켓",["LIMIT"]]],
+    "NXT": [["080000","085000","프리마켓",["LIMIT"]],["090030","152000","메인마켓",["LIMIT","MARKET"]],["153000","160000","종가매매",["AFTER_HOURS_CLOSE"]],["154000","200000","애프터마켓",["LIMIT"]]],
+    "SSE": [["103000","123000","오전장",["LIMIT"]],["140000","160000","오후장",["LIMIT"]]],
+    "SZSE": [["103000","123000","오전장",["LIMIT"]],["140000","160000","오후장",["LIMIT"]]],
+    "HKEX": [["103000","130000","오전장",["LIMIT"]],["140000","170000","오후장",["LIMIT"]]],
+    "US": [["100000","173000","주간거래",["LIMIT"],"3"],["180000","233000","프리마켓",["LIMIT"],"1"],["233000","060000","정규장",["LIMIT"],"0"],["060000","083000","애프터마켓",["LIMIT"],"2"]],
+    "US_DST": [["100000","163000","주간거래",["LIMIT"],"3"],["170000","223000","프리마켓",["LIMIT"],"1"],["223000","050000","정규장",["LIMIT"],"0"],["050000","083000","애프터마켓",["LIMIT"],"2"]]
+  },
+  "currencies": {
+    "US": "USD",
+    "HKEX": "HKD",
+    "SSE": "CNY",
+    "SZSE": "CNY"
+  },
+  "quotes": {
+    "US": ["US","NS","YS","AS"],
+    "HKEX": ["HS"],
+    "SSE": ["SS"],
+    "SZSE": ["ZS"]
+  },
+  "derivative_exchanges": ["KOSPI200_FUTURES","STOCK_FUTURES","COMMODITY_FUTURES","KOSPI200_OPTION","NIGHT_KOSPI200_FUTURES","USD_FUTURES","NIGHT_MINI_KOSPI200_FUTURES","SECTOR_FUTURES","VOLATILITY_FUTURES","MINI_KOSPI200_FUTURES","EUROSTOXX_FUTURES","STOCK_OPTION","COMMODITY_OPTION","NIGHT_KOSPI200_OPTION","NIGHT_KOSPI200_WEEKLY_OPTION","MINI_KOSPI200_OPTION","KOSDAQ150_OPTION","KOSPI200_WEEKLY_OPTION","STOCK_WEEKLY_OPTION","NIGHT_MINI_KOSPI200_OPTION","NIGHT_KOSDAQ150_OPTION","KOSDAQ150_WEEKLY_OPTION","NIGHT_KOSDAQ150_WEEKLY_OPTION"],
+  "derivative_quote": {
+    "KOSPI200_FUTURE": "KOSPI200_FUTURES",
+    "MINI_KOSPI200_FUTURE": "MINI_KOSPI200_FUTURES",
+    "KOSPI200_OPTION": "KOSPI200_OPTION",
+    "MINI_KOSPI200_OPTION": "MINI_KOSPI200_OPTION",
+    "KOSDAQ150_OPTION": "KOSDAQ150_OPTION",
+    "STOCK_FUTURE": "STOCK_FUTURES",
+    "STOCK_OPTION": "STOCK_OPTION",
+    "USD_FUTURE": "USD_FUTURES",
+    "SECTOR_FUTURE": "SECTOR_FUTURES",
+    "VOLATILITY_FUTURE": "VOLATILITY_FUTURES"
+  },
+  "night_quote": {
+    "KOSPI200_FUTURE": "NIGHT_KOSPI200_FUTURES",
+    "MINI_KOSPI200_FUTURE": "NIGHT_MINI_KOSPI200_FUTURES",
+    "KOSPI200_OPTION": "NIGHT_KOSPI200_OPTION",
+    "MINI_KOSPI200_OPTION": "NIGHT_MINI_KOSPI200_OPTION",
+    "KOSDAQ150_OPTION": "NIGHT_KOSDAQ150_OPTION"
+  },
+  "closing_auction": {"113000":"112000","152000":"151000","153000":"152000","153500":"152500","154500":"153500"},
+  "final_close": {
+    "113000": ["KTB3_FUTURE","KTB5_FUTURE","KTB10_FUTURE","KTB30_FUTURE","USD_FUTURE","JPY_FUTURE","CNY_FUTURE","EUR_FUTURE"],
+    "152000": ["KOSPI200_FUTURE","MINI_KOSPI200_FUTURE","KOSDAQ150_FUTURE","KOSPI200_OPTION","MINI_KOSPI200_OPTION","KOSDAQ150_OPTION","ETF_FUTURE","STOCK_FUTURE","STOCK_OPTION","SECTOR_FUTURE","KOSDAQ_GLOBAL_FUTURE","GOLD_FUTURE"],
+    "153000": ["USD_OPTION"],
+    "153500": ["VOLATILITY_FUTURE"],
+    "154500": ["PORK_FUTURE"]
+  },
+  "foreign_hours": {
+    "CME": [["080000","070000"]],
+    "CME_GRAIN": [["100000","224500"],["233000","042000"]],
+    "CME_LIVESTOCK": [["233000","040500"]],
+    "HKEX": [["094500","130000"],["133000","173000"],["180000","040000"]],
+    "EUREX": [["091500","060000"]],
+    "CBOE": [["080000","070000"]]
+  },
+  "halt_status": ["거래정지","매매정지","매매거래정지","상장폐지","거래중지","매매거래중단"],
+  "corporate_actions": ["배당락","권리락","권리배당락","권배락","액면분할","액면병합"],
+  "watch_status": ["관리종목","투자경고","투자주의","투자위험","투자주의환기","정리매매","단기과열"],
+  "normal_status": ["정상","정상종목"],
+  "max_pages": 64,
+  "designations": [
+    ["managed","1","관리종목"],
+    ["risk","2","투자주의·경고·위험"],
+    ["investment_alert","4","투자주의환기"],
+    ["overheated","5","단기과열"],
+    ["liquidation","29","정리매매"]
+  ],
+  "order_labels": {"LIMIT":"지정가","MARKET":"시장가","PRE_MARKET":"장전 시간외 종가","AFTER_HOURS_CLOSE":"종가매매","STOP":"스톱"},
+  "halt_labels": {"not_listed":"거래정지 목록에 없음","halted":"거래정지","review":"정지 해제 확인 필요"},
+  "basis_labels": {"buyable":"매수","sellable":"매도","credit_buyable":"신용 매수","OPEN":"신규","CLOSE":"청산"},
+  "batch_status": {"reserved":"차감","insufficient":"한도 부족","skipped":"차감 제외","unavailable":"한도 확인 필요"},
+  "batch_labels": [["before","차감 전"],["reserved","차감액"],["after","차감 후"],["shortfall","부족액"]],
+  "capacity_labels": [
+    ["order_amount","주문금액"],["amount","매수 가능 금액"],["quantity","가능 수량"],
+    ["orderable_amount","현금 주문가능금액"],["min_amount","미수 없는 금액"],["min_quantity","미수 없는 수량"],
+    ["orderable_total_amount","주문가능총액"],["open_quantity","신규 가능 수량"],["close_quantity","청산 가능 수량"]
+  ],
+  "sources": {
+    "stock_auction": "https://regulation.krx.co.kr/contents/RGL/03/03010100/RGL03010100T1.jsp",
+    "master": "https://developers.hanaw.com/apis/symbol-master"
+  }
+}

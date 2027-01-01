@@ -4,6 +4,8 @@
 
 [금융 데이터 해석](docs/analysis.md) · [CLI와 MCP 명세](docs/interfaces.md) · [앱별 연결](docs/mcp-clients.md) · [시세 조회](docs/interfaces.md#시세-조회) · [성능과 검증 결과](docs/results.md)
 
+[Trading OpenAPI CLI 설치·다운로드](cli/) · 종목 검색, 주문 검사, 보안 요청과 상주 주문 엔진에 [별도 이용 조건](cli/LICENSE)이 적용됩니다.
+
 ## 첫 사례 · 순매수와 주가 하락
 
 외국인계와 기관계가 5거래일 동안 나란히 순매수했는데도 주가가 내린 종목을 찾습니다. 같은 시장의 수정 종가 6개와 투자자별 순매수량 5일분이 필요합니다. 첫날의 주가 변동까지 반영하려면 직전 거래일의 종가가 있어야 합니다.

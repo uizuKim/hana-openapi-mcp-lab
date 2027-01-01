@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=84.1.0,<85"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trading-openapi-order-check"
+version = "0.3.0"
+description = "Order validation and read-only preflight checks for the Hana Securities API."
+requires-python = ">=3.10"
+readme = "PACKAGE.md"
+license = "LicenseRef-Trading-OpenAPI-CLI-NonCommercial-NoRedistribution-2.0"
+license-files = ["LICENSE", "LICENSE-MIT", "THIRD-PARTY-NOTICES.txt"]
+classifiers = ["Private :: Do Not Upload"]
+dependencies = ["apsw>=3.54.0.0,<4"]
+
+[project.urls]
+Homepage = "https://github.com/uizuKim/hana-openapi-mcp-lab/tree/main/cli/order-check"
+Repository = "https://github.com/uizuKim/hana-openapi-mcp-lab"
+Issues = "https://github.com/uizuKim/hana-openapi-mcp-lab/issues"
+
+[project.scripts]
+trading-openapi-order-check = "trading_openapi_order_check.__main__:main"
+
+[tool.setuptools]
+packages = ["trading_openapi_order_check", "trading_openapi_order_check.python"]
+package-dir = { trading_openapi_order_check = "." }
+include-package-data = false
+
+[tool.setuptools.package-data]
+trading_openapi_order_check = ["catalog.json", "policy.json", "preflight.json", "messages.json", "config.schema.json"]
